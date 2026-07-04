@@ -1,0 +1,7 @@
+interface:
+  display_name: "Prompt Optimizer"
+  short_description: "Improve vague requests and sharpen AI follow-up questions"
+  default_prompt: "Use $prompt-optimizer to refine this request before we execute it."
+
+policy:
+  allow_implicit_invocation: true
