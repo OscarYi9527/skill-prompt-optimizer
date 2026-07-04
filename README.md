@@ -1,20 +1,26 @@
-# prompt-optimizer
+# prompt-optimizer for Codex
 
-Claude Code 对话质量优化 skill。在提问前和拿到 AI 回答后两个节点自动介入，帮你避开认知镜像陷阱，把模糊需求变成高效提示词。
+Codex 对话质量优化 skill。在提问前和拿到 AI 回答后两个节点介入，帮你避开认知镜像陷阱，把模糊需求变成高效提示词。
 
 ## 安装
 
 ```bash
-# 方式一：克隆到 skills 目录
-git clone https://github.com/OscarYi9527/skill-prompt-optimizer.git ~/.claude/skills/prompt-optimizer
+# 方式一：克隆到 Codex skills 目录
+git clone -b codex https://github.com/OscarYi9527/skill-prompt-optimizer.git ~/.codex/skills/prompt-optimizer
 
 # 方式二：直接复制文件
-mkdir -p ~/.claude/skills/prompt-optimizer/references
-cp SKILL.md ~/.claude/skills/prompt-optimizer/
-cp -r references/ ~/.claude/skills/prompt-optimizer/
+mkdir -p ~/.codex/skills/prompt-optimizer/references
+cp SKILL.md ~/.codex/skills/prompt-optimizer/
+cp -r references/ ~/.codex/skills/prompt-optimizer/
 ```
 
-安装后重启 Claude Code 会话即可生效。
+Windows PowerShell：
+
+```powershell
+git clone -b codex https://github.com/OscarYi9527/skill-prompt-optimizer.git "$env:USERPROFILE\.codex\skills\prompt-optimizer"
+```
+
+安装后重启 Codex 会话即可生效。
 
 ## 它做什么
 
@@ -61,7 +67,7 @@ cp -r references/ ~/.claude/skills/prompt-optimizer/
 ## 文件结构
 
 ```
-~/.claude/skills/prompt-optimizer/
+~/.codex/skills/prompt-optimizer/
 ├── SKILL.md              # Skill 主文件（含完整工作流、输出模板、Gotchas）
 └── references/
     └── examples.md       # Phase 1 + Phase 2 完整 Input/Output 示例
