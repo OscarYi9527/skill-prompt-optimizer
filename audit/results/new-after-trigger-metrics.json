@@ -1,0 +1,389 @@
+{
+  "runs": [
+    {
+      "total": 48,
+      "routing_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "trigger_f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "splits": {
+        "development": {
+          "total": 32,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "heldout": {
+          "total": 16,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        }
+      },
+      "run": "audit\\results\\new-after-round-1.json"
+    },
+    {
+      "total": 48,
+      "routing_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "trigger_f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "splits": {
+        "development": {
+          "total": 32,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "heldout": {
+          "total": 16,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        }
+      },
+      "run": "audit\\results\\new-after-round-2.json"
+    },
+    {
+      "total": 48,
+      "routing_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "trigger_f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "splits": {
+        "development": {
+          "total": 32,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "heldout": {
+          "total": 16,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        }
+      },
+      "run": "audit\\results\\new-after-round-3.json"
+    }
+  ],
+  "majority_vote": {
+    "total": 48,
+    "routing_accuracy": 1.0,
+    "trigger_precision": 1.0,
+    "trigger_recall": 1.0,
+    "trigger_f1": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12
+    },
+    "per_label": {
+      "request-refiner": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ai-answer-critic": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "debug-diagnosis-reset": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "majority_vote_splits": {
+    "development": {
+      "total": 32,
+      "routing_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "trigger_f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "heldout": {
+      "total": 16,
+      "routing_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "trigger_f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "ties": [],
+  "disagreements": {}
+}

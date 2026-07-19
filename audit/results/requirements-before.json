@@ -1,0 +1,22 @@
+[
+  {"id":"R01","status":"partial","gap":"只检查 AI 回答中的前提，未检查用户问题自身的认知镜像。"},
+  {"id":"R02","status":"full","gap":""},
+  {"id":"R03","status":"partial","gap":"一般任务没有明确的事实驱动诊断重定义。"},
+  {"id":"R04","status":"partial","gap":"未明确补全现象和用户对原因的当前认知。"},
+  {"id":"R05","status":"full","gap":""},
+  {"id":"R06","status":"partial","gap":"允许反驳，但未要求最强对立论证。"},
+  {"id":"R07","status":"missing","gap":"缺少失败预演。"},
+  {"id":"R08","status":"partial","gap":"只在 AI 回答审查中覆盖部分盲区。"},
+  {"id":"R09","status":"missing","gap":"没有按风险和可逆性选择方法。"},
+  {"id":"R10","status":"partial","gap":"没有把明确要求审查时的高度一致作为加强检查信号。"},
+  {"id":"R11","status":"full","gap":""},
+  {"id":"R12","status":"full","gap":""},
+  {"id":"R13","status":"missing","gap":"缺少反例追问。"},
+  {"id":"R14","status":"full","gap":""},
+  {"id":"R15","status":"full","gap":""},
+  {"id":"R16","status":"partial","gap":"缺少反常现象信号。"},
+  {"id":"R17","status":"missing","gap":"缺少一次整合执行与分步执行选择。"},
+  {"id":"R18","status":"partial","gap":"没有明确判断是否适合模板化。"},
+  {"id":"R19","status":"full","gap":""},
+  {"id":"R20","status":"full","gap":""}
+]

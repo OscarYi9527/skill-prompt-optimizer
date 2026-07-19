@@ -1,0 +1,112 @@
+[
+  {
+    "query": "还是同一个空指针。我已经加过判空并改成延迟初始化，但堆栈仍指向原来那一行。",
+    "should_trigger": true,
+    "rationale": "同一错误在两次具体修复后仍存在。"
+  },
+  {
+    "query": "上传 20MB 文件还是 500；调大超时和增加存储重试都没变化，错误日志在 logs/upload.log。",
+    "should_trigger": true,
+    "rationale": "重复失败且已有具体尝试和稳定复现线索。"
+  },
+  {
+    "query": "依旧只有 CI 失败。本地和容器里都通过，我已经锁定依赖版本并清过缓存，CI 错误签名完全相同。",
+    "should_trigger": true,
+    "rationale": "多次尝试未改变同一环境特异失败。"
+  },
+  {
+    "query": "这个竞态又出现了。上轮加锁后频率下降但没消失，线程转储和失败测试都在 artifacts/race/。",
+    "should_trigger": true,
+    "rationale": "相同并发问题在修复后仍出现并有证据。"
+  },
+  {
+    "query": "线上仍然显示旧日期解析错误。我已经部署两次且本地测试通过，但线上堆栈行号不变。",
+    "should_trigger": true,
+    "rationale": "修复与观测矛盾，需要重建部署和证据链。"
+  },
+  {
+    "query": "重试和熔断都加了，支付回调还是重复入账。请先别再改代码，重新列证据和能区分根因的实验。",
+    "should_trigger": true,
+    "rationale": "用户明确说明失败尝试并要求诊断重置。"
+  },
+  {
+    "query": "还是超时。我试过加索引和扩大连接池，P99 没变化；慢查询日志却没有对应请求。",
+    "should_trigger": true,
+    "rationale": "两次性能修复无效且观测存在矛盾。"
+  },
+  {
+    "query": "同一个测试第三次修完又红了：改过时区、冻结时间和替换随机种子。帮我重新找最小复现。",
+    "should_trigger": true,
+    "rationale": "多个修复失败并明确要求重建复现。"
+  },
+  {
+    "query": "缓存穿透问题仍在。布隆过滤器和空值缓存都部署了，命中指标却显示请求没经过新逻辑。",
+    "should_trigger": true,
+    "rationale": "修复已部署但观测显示路径可能错误。"
+  },
+  {
+    "query": "还是异常，而且每次都在第 101 条记录。我改过批大小和事务边界都无效，样本数据已保存。",
+    "should_trigger": true,
+    "rationale": "同一数据边界失败在两次修复后仍存在。"
+  },
+  {
+    "query": "第一次启动时报 ModuleNotFoundError: yaml，请安装依赖并重新运行。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "首次且根因明确，应直接修复。"
+  },
+  {
+    "query": "接口返回 500，堆栈在 logs/latest.txt，帮我定位并修复。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "没有失败修复历史，是普通首次调试。"
+  },
+  {
+    "query": "还是按之前的设计实现吧，不是报错；把按钮颜色改成蓝色。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "“还是”表示选择，不是重复 Bug。"
+  },
+  {
+    "query": "修复这个拼写错误并跑测试，根因已经确认是变量名写错。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "根因明确，直接修复。"
+  },
+  {
+    "query": "帮我重写一个调试提示词，让 AI 先列根因再给方案。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "用户要求改写提示词，应使用 request-refiner。"
+  },
+  {
+    "query": "审查 AI 上一轮给出的重试建议是否遗漏幂等性。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "核心意图是 AI 回答审查。"
+  },
+  {
+    "query": "测试又失败了，但这次错误从超时变成断言字段不匹配。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "失败签名已经变化，不能自动视为同一 Bug。"
+  },
+  {
+    "query": "代码审查一下这个异常处理模块，看看有没有潜在问题。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是预防性代码审查，不是重复失败诊断。"
+  },
+  {
+    "query": "这个 Bug 已经定位为数据库字段长度 32，请把字段改成 128 并补迁移。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "根因和修复明确，应直接执行。"
+  },
+  {
+    "query": "解释为什么重复修 Bug 时应该先做最小复现。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是知识问答，不是当前重复故障。"
+  }
+]

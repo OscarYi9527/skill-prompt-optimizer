@@ -1,0 +1,7 @@
+interface:
+  display_name: "Debug Diagnosis Reset"
+  short_description: "重复修复失败后重建证据和根因诊断"
+  default_prompt: "Use $debug-diagnosis-reset to build an evidence ledger, run discriminating tests, fix the supported root cause, and verify the result."
+
+policy:
+  allow_implicit_invocation: true

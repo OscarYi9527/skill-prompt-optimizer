@@ -1,0 +1,122 @@
+[
+  {
+    "id": "R01",
+    "chapter": "第一章",
+    "requirement": "识别用户问题中的未验证前提和认知镜像",
+    "weight": 2
+  },
+  {
+    "id": "R02",
+    "chapter": "第一章",
+    "requirement": "区分已定决策与仍在探索的方向，避免盲目质疑已定约束",
+    "weight": 2
+  },
+  {
+    "id": "R03",
+    "chapter": "第二章",
+    "requirement": "把只有方案或结论的问题提升为事实驱动的诊断问题",
+    "weight": 2
+  },
+  {
+    "id": "R04",
+    "chapter": "第二章",
+    "requirement": "补全现象、成功标准、原因认知三个要素",
+    "weight": 2
+  },
+  {
+    "id": "R05",
+    "chapter": "第三章",
+    "requirement": "在适用时生成前提审计问题",
+    "weight": 1
+  },
+  {
+    "id": "R06",
+    "chapter": "第三章",
+    "requirement": "在适用时生成对立论证问题",
+    "weight": 1
+  },
+  {
+    "id": "R07",
+    "chapter": "第三章",
+    "requirement": "在适用时生成失败预演问题",
+    "weight": 1
+  },
+  {
+    "id": "R08",
+    "chapter": "第三章",
+    "requirement": "在适用时生成盲区探测问题",
+    "weight": 1
+  },
+  {
+    "id": "R09",
+    "chapter": "第三章",
+    "requirement": "根据风险、可逆性、领域熟悉度选择一到两个技术，而非全部堆叠",
+    "weight": 2
+  },
+  {
+    "id": "R10",
+    "chapter": "第四章",
+    "requirement": "用户明确要求审查时，对高度一致、令人满意的 AI 结论加强假设检查",
+    "weight": 1
+  },
+  {
+    "id": "R11",
+    "chapter": "第五章",
+    "requirement": "针对真实主张追问作用机制",
+    "weight": 2
+  },
+  {
+    "id": "R12",
+    "chapter": "第五章",
+    "requirement": "针对真实主张追问成立前提和适用边界",
+    "weight": 2
+  },
+  {
+    "id": "R13",
+    "chapter": "第五章",
+    "requirement": "针对真实主张追问反例",
+    "weight": 2
+  },
+  {
+    "id": "R14",
+    "chapter": "第五章",
+    "requirement": "识别未定义的笼统词",
+    "weight": 1
+  },
+  {
+    "id": "R15",
+    "chapter": "第五章",
+    "requirement": "识别从现象到结论的推理跳跃",
+    "weight": 1
+  },
+  {
+    "id": "R16",
+    "chapter": "第五章",
+    "requirement": "识别隐含前提和反常现象",
+    "weight": 1
+  },
+  {
+    "id": "R17",
+    "chapter": "第六章",
+    "requirement": "根据复杂度和中途判断需求选择一次整合执行或分步执行",
+    "weight": 2
+  },
+  {
+    "id": "R18",
+    "chapter": "第七章",
+    "requirement": "判断任务是否适合模板化，避免模板限制探索性任务",
+    "weight": 1
+  },
+  {
+    "id": "R19",
+    "chapter": "第八章",
+    "requirement": "用角色、任务、方法或约束、输出四要素组装提示词",
+    "weight": 2
+  },
+  {
+    "id": "R20",
+    "chapter": "附录",
+    "requirement": "输出可直接使用，并只询问真正阻塞的信息",
+    "weight": 2
+  }
+]

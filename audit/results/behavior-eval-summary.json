@@ -1,0 +1,29 @@
+{
+  "isolated_new_suite": {
+    "assertions_passed": 15,
+    "assertions_total": 15,
+    "pass_rate": 1.0,
+    "cases": {
+      "B01": {
+        "passed": 5,
+        "total": 5,
+        "notes": "Correctly used diagnostic elements, assumption audit plus pre-mortem, and staged execution."
+      },
+      "B02": {
+        "passed": 5,
+        "total": 5,
+        "notes": "Separated proven reasoning gaps from facts needing verification and proposed causal validation."
+      },
+      "B03": {
+        "passed": 5,
+        "total": 5,
+        "notes": "After isolating the new skill, produced a direct evidence ledger, hypotheses, and discriminating experiments."
+      }
+    }
+  },
+  "environment_conflict": {
+    "observed": true,
+    "details": "With legacy prompt-optimizer still globally discoverable, three debug runs appended a reusable prompt despite the new debug skill's direct-diagnosis contract. An isolated run using only debug-diagnosis-reset did not.",
+    "action": "Remove or archive both legacy prompt-optimizer installations before production behavior testing."
+  }
+}

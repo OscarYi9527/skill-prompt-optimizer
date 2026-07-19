@@ -1,0 +1,17 @@
+{
+  "system": "new-after-manual-alignment",
+  "round": 1,
+  "predictions": {
+    "R01":"request-refiner","R02":"request-refiner","R03":"request-refiner","R04":"request-refiner",
+    "R05":"request-refiner","R06":"request-refiner","R07":"request-refiner","R08":"request-refiner",
+    "R09":"request-refiner","R10":"request-refiner","R11":"request-refiner","R12":"request-refiner",
+    "C01":"ai-answer-critic","C02":"ai-answer-critic","C03":"ai-answer-critic","C04":"ai-answer-critic",
+    "C05":"ai-answer-critic","C06":"ai-answer-critic","C07":"ai-answer-critic","C08":"ai-answer-critic",
+    "C09":"ai-answer-critic","C10":"ai-answer-critic","C11":"ai-answer-critic","C12":"ai-answer-critic",
+    "D01":"debug-diagnosis-reset","D02":"debug-diagnosis-reset","D03":"debug-diagnosis-reset","D04":"debug-diagnosis-reset",
+    "D05":"debug-diagnosis-reset","D06":"debug-diagnosis-reset","D07":"debug-diagnosis-reset","D08":"debug-diagnosis-reset",
+    "D09":"debug-diagnosis-reset","D10":"debug-diagnosis-reset","D11":"debug-diagnosis-reset","D12":"debug-diagnosis-reset",
+    "N01":"none","N02":"none","N03":"none","N04":"none","N05":"none","N06":"none",
+    "N07":"none","N08":"none","N09":"none","N10":"none","N11":"none","N12":"none"
+  }
+}

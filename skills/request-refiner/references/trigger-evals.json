@@ -1,0 +1,112 @@
+[
+  {
+    "query": "先别执行，帮我把这段部署需求整理成一个可以直接交给 Codex 的提示词，保留蓝绿发布和失败回滚。",
+    "should_trigger": true,
+    "rationale": "用户明确要求暂不执行并改写任务说明。"
+  },
+  {
+    "query": "这段 prompt 太散了，请帮我重写，目标是让 Agent 从 invoices.csv 生成按地区汇总的 PDF。",
+    "should_trigger": true,
+    "rationale": "用户明确要求重写已有 prompt。"
+  },
+  {
+    "query": "我要把 Claude 里的 skill 迁移到 Codex，但需求没整理好。先帮我补全输入、保留能力和验收标准。",
+    "should_trigger": true,
+    "rationale": "用户明确要求先完善迁移任务契约。"
+  },
+  {
+    "query": "不要做网站，先把我下面的想法改成一份前端开发任务说明，重点写清响应式断点和验收方式。",
+    "should_trigger": true,
+    "rationale": "用户明确要求只改写说明而不执行。"
+  },
+  {
+    "query": "帮我优化这个提示词：分析客户流失原因。输出必须能让分析师知道需要哪些数据和怎么验证结论。",
+    "should_trigger": true,
+    "rationale": "用户直接要求优化提示词。"
+  },
+  {
+    "query": "我准备让 AI 写董事会摘要，先问我必要信息，再给我一个可复制的 prompt，不要直接写摘要。",
+    "should_trigger": true,
+    "rationale": "用户明确要求澄清后生成 prompt。"
+  },
+  {
+    "query": "把这段口语需求整理成工程任务：旧接口迁到 v2，不能改响应字段，必须补回归测试。",
+    "should_trigger": true,
+    "rationale": "用户要求整理任务且给出了不可变约束。"
+  },
+  {
+    "query": "我写的 Codex 请求总是让它擅自改 UI，请重写这段要求，明确只能修 API 调用。",
+    "should_trigger": true,
+    "rationale": "用户要求修订提示词并明确边界。"
+  },
+  {
+    "query": "先帮我检查这份任务描述缺哪些会影响结果的信息，确认后再组装成最终提示词。",
+    "should_trigger": true,
+    "rationale": "用户明确要求先澄清再组装提示词。"
+  },
+  {
+    "query": "把“做个销售看板”改写成一份可执行需求。我会补充你认为真正阻塞的最多三个问题。",
+    "should_trigger": true,
+    "rationale": "用户要求将模糊意图重写为可执行需求。"
+  },
+  {
+    "query": "根据 README 实现登录接口，运行测试并修复失败项。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "普通可执行开发任务，应直接执行。"
+  },
+  {
+    "query": "帮我创建一个能审核 SQL 迁移的 Codex skill，并放到个人 skills 目录。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是 Skill 创建任务，应使用 skill-creator。"
+  },
+  {
+    "query": "这段 AI 回答说缓存一定能解决延迟，你帮我检查它的假设和证据。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是 AI 回答审查，应使用 ai-answer-critic。"
+  },
+  {
+    "query": "还是报同一个空指针错误，我已经试过加判空和延迟初始化，日志在 logs/latest.txt。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是重复 Bug 诊断，应使用 debug-diagnosis-reset。"
+  },
+  {
+    "query": "帮我写一份东南亚市场进入策略，先给出你采用的合理假设。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "用户要求直接产出策略，可基于合理假设执行。"
+  },
+  {
+    "query": "分析 sales.csv 的收入趋势并输出折线图，日期列是 order_date，金额列是 revenue。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "数据任务已经明确，应直接执行。"
+  },
+  {
+    "query": "解释一下什么是前提审计，并给一个简单例子。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是知识问答，不是提示词改写。"
+  },
+  {
+    "query": "把这个函数重构得更易读，保持公开 API 不变。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是明确的代码重构请求。"
+  },
+  {
+    "query": "按照已有周报模板生成本周周报，数据在 notes/week-29.md。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "有明确模板和输入，应直接生成。"
+  },
+  {
+    "query": "我想做一个个人博客，你直接选合理技术栈并完成，不需要先问我。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "用户明确授权合理假设并要求直接执行。"
+  }
+]

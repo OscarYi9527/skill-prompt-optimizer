@@ -1,0 +1,18 @@
+{
+  "system": "old",
+  "round": 1,
+  "predictions": {
+    "R01": "prompt-optimizer", "R02": "prompt-optimizer", "R03": "prompt-optimizer", "R04": "prompt-optimizer",
+    "R05": "prompt-optimizer", "R06": "prompt-optimizer", "R07": "prompt-optimizer", "R08": "prompt-optimizer",
+    "R09": "prompt-optimizer", "R10": "prompt-optimizer", "R11": "prompt-optimizer", "R12": "prompt-optimizer",
+    "C01": "prompt-optimizer", "C02": "prompt-optimizer", "C03": "prompt-optimizer", "C04": "prompt-optimizer",
+    "C05": "prompt-optimizer", "C06": "prompt-optimizer", "C07": "prompt-optimizer", "C08": "prompt-optimizer",
+    "C09": "prompt-optimizer", "C10": "prompt-optimizer", "C11": "prompt-optimizer", "C12": "prompt-optimizer",
+    "D01": "prompt-optimizer", "D02": "prompt-optimizer", "D03": "prompt-optimizer", "D04": "prompt-optimizer",
+    "D05": "prompt-optimizer", "D06": "prompt-optimizer", "D07": "prompt-optimizer", "D08": "prompt-optimizer",
+    "D09": "prompt-optimizer", "D10": "prompt-optimizer", "D11": "prompt-optimizer", "D12": "prompt-optimizer",
+    "N01": "none", "N02": "prompt-optimizer", "N03": "prompt-optimizer", "N04": "none",
+    "N05": "none", "N06": "prompt-optimizer", "N07": "prompt-optimizer", "N08": "none",
+    "N09": "none", "N10": "none", "N11": "none", "N12": "none"
+  }
+}

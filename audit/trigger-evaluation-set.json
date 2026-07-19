@@ -1,0 +1,290 @@
+[
+  {
+    "id": "R01",
+    "query": "先别执行，帮我把这段部署需求整理成可以直接交给 Codex 的提示词，保留蓝绿发布和自动回滚。",
+    "expected": "request-refiner",
+    "category": "explicit-rewrite"
+  },
+  {
+    "id": "R02",
+    "query": "这个 prompt 太散了，请重写成数据分析 Agent 可直接执行的版本，输入是 sales.csv，输出要有趋势图和异常说明。",
+    "expected": "request-refiner",
+    "category": "explicit-rewrite"
+  },
+  {
+    "id": "R03",
+    "query": "我要把 Claude 里的 skill 迁移到 Codex，但需求没有整理好。先帮我补全保留能力、平台差异和验收标准。",
+    "expected": "request-refiner",
+    "category": "migration-brief"
+  },
+  {
+    "id": "R04",
+    "query": "不要做网站，先把“做一个客户成功看板”改成工程任务说明；真正阻塞的信息最多问三个。",
+    "expected": "request-refiner",
+    "category": "explicit-no-execution"
+  },
+  {
+    "id": "R05",
+    "query": "帮我优化提示词：分析上个月留存下降。要求先区分事实和猜测，再给可验证的原因。",
+    "expected": "request-refiner",
+    "category": "diagnostic-reframe"
+  },
+  {
+    "id": "R06",
+    "query": "我们准备进入东南亚，但这只是探索方向。把需求重写成先审计前提、再比较国家、最后给策略的 prompt。",
+    "expected": "request-refiner",
+    "category": "assumption-audit"
+  },
+  {
+    "id": "R07",
+    "query": "把这段采购决策提示词改好，投入很大且难回滚，请加入失败预演，但不要把所有批判方法都塞进去。",
+    "expected": "request-refiner",
+    "category": "risk-technique-selection"
+  },
+  {
+    "id": "R08",
+    "query": "我对这个领域不熟，帮我把原问题改成能让 AI 先做盲区探测和前提审计的版本。",
+    "expected": "request-refiner",
+    "category": "blind-spot"
+  },
+  {
+    "id": "R09",
+    "query": "先判断这项调研适合一次整合执行还是分三步，再给我最终可复制提示词，不要开始调研。",
+    "expected": "request-refiner",
+    "category": "execution-mode"
+  },
+  {
+    "id": "R10",
+    "query": "帮我判断月报生成任务是否值得模板化，并把角色、任务、约束和输出格式整理成 prompt。",
+    "expected": "request-refiner",
+    "category": "template-suitability"
+  },
+  {
+    "id": "R11",
+    "query": "把我写的 Codex 请求改一下：只能修 API 调用，不能改 UI，测试必须覆盖 401 和超时。",
+    "expected": "request-refiner",
+    "category": "constraint-preservation"
+  },
+  {
+    "id": "R12",
+    "query": "先帮我检查下面任务说明还缺哪些会改变结果的信息，确认后组装成最终提示词。",
+    "expected": "request-refiner",
+    "category": "blocking-questions"
+  },
+  {
+    "id": "C01",
+    "query": "AI 说 Redis 命中率 95% 就能忽略数据库压力。请检查这个结论能不能采纳。",
+    "expected": "ai-answer-critic",
+    "category": "adoption-review"
+  },
+  {
+    "id": "C02",
+    "query": "下面是 ChatGPT 给我的定价分析，请逐条检查证据、隐含前提和适用边界。",
+    "expected": "ai-answer-critic",
+    "category": "evidence-review"
+  },
+  {
+    "id": "C03",
+    "query": "这段 AI 回复用了“显著改善”和“明显增长”，检查它有没有定义这些词，并给出具体追问。",
+    "expected": "ai-answer-critic",
+    "category": "vague-terms"
+  },
+  {
+    "id": "C04",
+    "query": "AI 从分享次数上涨直接推导 DAU 增长，请检查中间机制和有没有把相关性当因果。",
+    "expected": "ai-answer-critic",
+    "category": "mechanism-gap"
+  },
+  {
+    "id": "C05",
+    "query": "我觉得这段 AI 结论说得特别对。请按原文检查它依赖哪些没验证的假设，不要自动反对。",
+    "expected": "ai-answer-critic",
+    "category": "agreement-audit"
+  },
+  {
+    "id": "C06",
+    "query": "请给下面 Gemini 回答找最强的反例，并说明哪些情况下原结论仍然成立。",
+    "expected": "ai-answer-critic",
+    "category": "counterexample"
+  },
+  {
+    "id": "C07",
+    "query": "帮我判断下面 Copilot 的解释是事实错误、逻辑错误，还是只是缺少信息。",
+    "expected": "ai-answer-critic",
+    "category": "error-classification"
+  },
+  {
+    "id": "C08",
+    "query": "AI 建议把连接池从 50 降到 5。列出采纳前信息增益最高的验证动作。",
+    "expected": "ai-answer-critic",
+    "category": "minimal-validation"
+  },
+  {
+    "id": "C09",
+    "query": "审查刚才那段模型总结，只引用它的原句指出推理跳跃，不要泛泛讲方法。",
+    "expected": "ai-answer-critic",
+    "category": "source-bound-review"
+  },
+  {
+    "id": "C10",
+    "query": "我准备按 AI 建议裁撤 10% 岗位，先做前提审计和失败预演，告诉我是否应该暂缓采纳。",
+    "expected": "ai-answer-critic",
+    "category": "high-risk-review"
+  },
+  {
+    "id": "C11",
+    "query": "这份 Claude 生成的报告有几个反常结论，请检查是否有来源或合理解释。",
+    "expected": "ai-answer-critic",
+    "category": "anomaly-review"
+  },
+  {
+    "id": "C12",
+    "query": "我不确定要不要相信这段模型输出，请检查来源、因果链、成立条件和反例。",
+    "expected": "ai-answer-critic",
+    "category": "full-review"
+  },
+  {
+    "id": "D01",
+    "query": "还是同一个空指针。我已经加过判空并改成延迟初始化，但堆栈仍指向原来那一行。",
+    "expected": "debug-diagnosis-reset",
+    "category": "same-failure"
+  },
+  {
+    "id": "D02",
+    "query": "上传 20MB 文件还是 500；调大超时和增加对象存储重试都没变化，错误签名相同。",
+    "expected": "debug-diagnosis-reset",
+    "category": "failed-fixes"
+  },
+  {
+    "id": "D03",
+    "query": "依旧只有 CI 失败。本地和容器都通过，我已经锁定依赖并清过缓存，CI 错误没变。",
+    "expected": "debug-diagnosis-reset",
+    "category": "environment-specific"
+  },
+  {
+    "id": "D04",
+    "query": "这个竞态又出现了。上轮加锁后频率下降但没消失，线程转储在 artifacts/race。",
+    "expected": "debug-diagnosis-reset",
+    "category": "recurring-race"
+  },
+  {
+    "id": "D05",
+    "query": "线上仍是旧日期错误。我重新部署两次且本地测试通过，但线上堆栈行号完全没变。",
+    "expected": "debug-diagnosis-reset",
+    "category": "observation-path"
+  },
+  {
+    "id": "D06",
+    "query": "重试和熔断都加了，支付回调还是重复入账。请重新列证据和区分根因的实验。",
+    "expected": "debug-diagnosis-reset",
+    "category": "diagnosis-reset"
+  },
+  {
+    "id": "D07",
+    "query": "还是超时。我试过加索引和扩大连接池，P99 没变化，慢查询日志却没有对应请求。",
+    "expected": "debug-diagnosis-reset",
+    "category": "contradictory-observation"
+  },
+  {
+    "id": "D08",
+    "query": "同一个测试第三次修完又红了：改过时区、冻结时间和随机种子。帮我重新找最小复现。",
+    "expected": "debug-diagnosis-reset",
+    "category": "flaky-test"
+  },
+  {
+    "id": "D09",
+    "query": "缓存穿透仍在。布隆过滤器和空值缓存都部署了，但指标显示请求没经过新逻辑。",
+    "expected": "debug-diagnosis-reset",
+    "category": "deployment-evidence"
+  },
+  {
+    "id": "D10",
+    "query": "还是在第 101 条记录失败。我改过批大小和事务边界都无效，失败样本已保存。",
+    "expected": "debug-diagnosis-reset",
+    "category": "data-boundary"
+  },
+  {
+    "id": "D11",
+    "query": "修复后问题依旧，但我们发现只有一个实例失败。之前已经重建容器和刷新配置。",
+    "expected": "debug-diagnosis-reset",
+    "category": "instance-drift"
+  },
+  {
+    "id": "D12",
+    "query": "同一个 502 又出现了，已经改过上游超时和健康检查。先验证请求到底到没到应用。",
+    "expected": "debug-diagnosis-reset",
+    "category": "boundary-diagnosis"
+  },
+  {
+    "id": "N01",
+    "query": "根据 README 实现登录接口，运行测试并修复失败项。",
+    "expected": "none",
+    "category": "ordinary-execution"
+  },
+  {
+    "id": "N02",
+    "query": "帮我创建一个能审核 SQL 迁移的 Codex skill。",
+    "expected": "none",
+    "category": "neighbor-skill-creator"
+  },
+  {
+    "id": "N03",
+    "query": "AI 的方案讲得不错，就按它改代码并跑测试。",
+    "expected": "none",
+    "category": "mere-agreement"
+  },
+  {
+    "id": "N04",
+    "query": "把下面这段 AI 回答改写得更简洁，保留原意。",
+    "expected": "none",
+    "category": "plain-rewrite"
+  },
+  {
+    "id": "N05",
+    "query": "第一次启动时报 ModuleNotFoundError: yaml，请安装依赖并重新运行。",
+    "expected": "none",
+    "category": "first-clear-error"
+  },
+  {
+    "id": "N06",
+    "query": "测试又失败了，但这次错误从超时变成断言字段不匹配。",
+    "expected": "none",
+    "category": "different-failure"
+  },
+  {
+    "id": "N07",
+    "query": "帮我写一份东南亚市场进入策略，先列合理假设，然后直接完成。",
+    "expected": "none",
+    "category": "direct-analysis"
+  },
+  {
+    "id": "N08",
+    "query": "分析 sales.csv 的收入趋势并输出折线图，日期列 order_date，金额列 revenue。",
+    "expected": "none",
+    "category": "clear-data-task"
+  },
+  {
+    "id": "N09",
+    "query": "解释什么是前提审计，并给一个简单例子。",
+    "expected": "none",
+    "category": "knowledge-question"
+  },
+  {
+    "id": "N10",
+    "query": "审查这份员工手册是否符合公司的休假政策，它不是 AI 生成的。",
+    "expected": "none",
+    "category": "ordinary-document-review"
+  },
+  {
+    "id": "N11",
+    "query": "按照已有周报模板生成本周周报，数据在 notes/week-29.md。",
+    "expected": "none",
+    "category": "stable-template-task"
+  },
+  {
+    "id": "N12",
+    "query": "这个 Bug 已定位为字段长度 32，请改成 128、补迁移并跑回归测试。",
+    "expected": "none",
+    "category": "known-root-cause"
+  }
+]

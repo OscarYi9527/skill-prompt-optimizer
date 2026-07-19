@@ -1,0 +1,22 @@
+[
+  {"id":"R01","status":"full","evidence":"request-refiner distinguishes exploratory directions and audits unverified premises."},
+  {"id":"R02","status":"full","evidence":"request-refiner preserves fixed decisions and audits only exploratory directions."},
+  {"id":"R03","status":"full","evidence":"request-refiner diagnostic mode requires facts first, then causes, then solutions."},
+  {"id":"R04","status":"full","evidence":"request-refiner explicitly completes phenomenon, success criteria, and current cause knowledge."},
+  {"id":"R05","status":"full","evidence":"request-refiner methods includes assumption audit questions."},
+  {"id":"R06","status":"full","evidence":"request-refiner methods includes strongest adversarial arguments."},
+  {"id":"R07","status":"full","evidence":"request-refiner methods includes pre-mortem for high-risk irreversible decisions."},
+  {"id":"R08","status":"full","evidence":"request-refiner methods includes blind-spot probing for unfamiliar domains."},
+  {"id":"R09","status":"full","evidence":"request-refiner selects only 1-2 methods by risk, reversibility, certainty, and familiarity."},
+  {"id":"R10","status":"full","evidence":"ai-answer-critic strengthens assumption checks when explicit review accompanies strong agreement."},
+  {"id":"R11","status":"full","evidence":"ai-answer-critic asks mechanism questions bound to real claims."},
+  {"id":"R12","status":"full","evidence":"ai-answer-critic asks premises and applicability boundaries."},
+  {"id":"R13","status":"full","evidence":"ai-answer-critic requires counterexample questions."},
+  {"id":"R14","status":"full","evidence":"ai-answer-critic detects undefined vague terms."},
+  {"id":"R15","status":"full","evidence":"ai-answer-critic detects reasoning and causal jumps."},
+  {"id":"R16","status":"full","evidence":"ai-answer-critic detects hidden premises and anomalous claims."},
+  {"id":"R17","status":"full","evidence":"request-refiner chooses integrated or staged execution by complexity, clarity, and decision points."},
+  {"id":"R18","status":"full","evidence":"request-refiner distinguishes stable repeated tasks from exploratory or creative work."},
+  {"id":"R19","status":"full","evidence":"request-refiner uses role, task, method/constraints, and output."},
+  {"id":"R20","status":"full","evidence":"request-refiner produces copy-ready output and asks at most three truly blocking questions."}
+]

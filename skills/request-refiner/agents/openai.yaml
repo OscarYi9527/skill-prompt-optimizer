@@ -1,0 +1,7 @@
+interface:
+  display_name: "Request Refiner"
+  short_description: "按明确请求改写提示词或任务说明"
+  default_prompt: "Use $request-refiner to rewrite this task brief into a precise, copy-ready prompt without executing it yet."
+
+policy:
+  allow_implicit_invocation: true

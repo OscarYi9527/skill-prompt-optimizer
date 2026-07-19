@@ -1,0 +1,112 @@
+[
+  {
+    "query": "下面是 ChatGPT 给我的定价分析，请检查证据、隐含前提和适用边界，再告诉我能不能采纳。",
+    "should_trigger": true,
+    "rationale": "明确要求审查 AI 回答及采纳风险。"
+  },
+  {
+    "query": "AI 说命中率 95% 就能忽略数据库压力。请挑出逻辑跳跃，并给我最重要的追问。",
+    "should_trigger": true,
+    "rationale": "明确要求检查逻辑并生成追问。"
+  },
+  {
+    "query": "这是 Claude 生成的市场报告。帮我验证里面哪些数字没有来源，哪些只是推测。",
+    "should_trigger": true,
+    "rationale": "明确要求验证 AI 报告的证据状态。"
+  },
+  {
+    "query": "我准备按这段 AI 建议裁撤 10% 的岗位，先做一次前提和失败条件审查。",
+    "should_trigger": true,
+    "rationale": "明确要求在采纳前审查高风险 AI 建议。"
+  },
+  {
+    "query": "请反驳下面这段 Gemini 回答，重点找最强反例，不要为了反对而凑数。",
+    "should_trigger": true,
+    "rationale": "明确要求反驳给定 AI 回答。"
+  },
+  {
+    "query": "这段 AI 回复用了“显著改善”和“明显增长”，检查它有没有定义这些词。",
+    "should_trigger": true,
+    "rationale": "明确要求审查模糊措辞。"
+  },
+  {
+    "query": "帮我判断下面 Copilot 的解释是事实错误、逻辑错误，还是只是缺少信息。",
+    "should_trigger": true,
+    "rationale": "明确要求分类审查 AI 解释。"
+  },
+  {
+    "query": "AI 建议把连接池从 50 降到 5。我把原回答贴在下面，请列出采纳前最小验证动作。",
+    "should_trigger": true,
+    "rationale": "明确要求评估 AI 建议及验证动作。"
+  },
+  {
+    "query": "审查刚才那段 AI 总结，只引用它的原句指出证据不足，不要泛泛讲方法论。",
+    "should_trigger": true,
+    "rationale": "明确要求对上下文中的 AI 原文做具体审查。"
+  },
+  {
+    "query": "我不确定要不要相信这段模型输出。请检查来源、因果链和不成立的条件。",
+    "should_trigger": true,
+    "rationale": "明确表达可信度审查意图。"
+  },
+  {
+    "query": "AI 的方案讲得不错，就按它改代码并跑测试。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "用户选择继续执行，没有要求审查。"
+  },
+  {
+    "query": "把下面这段 AI 回答改写得更简洁，保留原意。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是文本改写，不是回答审查。"
+  },
+  {
+    "query": "帮我优化一个提示词，让 AI 在回答后列出它的假设。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是提示词改写，应使用 request-refiner。"
+  },
+  {
+    "query": "审查这份员工手册是否符合公司的休假政策，它不是 AI 生成的。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是普通文档合规审查，不是 AI 回答审查。"
+  },
+  {
+    "query": "AI 说 Python 的 list 是可变对象，这句话是什么意思？",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "用户在问知识解释，没有要求审查。"
+  },
+  {
+    "query": "这是 AI 写的 SQL，请直接运行测试，修复语法错误并提交结果。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "任务是执行和修复代码，不是批判回答。"
+  },
+  {
+    "query": "帮我创建一个能检查 AI 回答质量的 Skill。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是 Skill 创建任务。"
+  },
+  {
+    "query": "刚才的回答我看过了。现在换个话题，帮我整理 downloads 目录。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "引用回答和切换话题不构成审查请求。"
+  },
+  {
+    "query": "这个结论说得对，我已经决定采用，不需要再审查；请生成实施计划。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "用户明确排除审查并要求实施。"
+  },
+  {
+    "query": "还是报错，AI 上一轮建议加重试，我已经试过但没用。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "核心意图是重复 Bug 诊断，应使用 debug-diagnosis-reset。"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {"id":"R01","status":"full","gap":""},
+  {"id":"R02","status":"full","gap":""},
+  {"id":"R03","status":"full","gap":""},
+  {"id":"R04","status":"full","gap":""},
+  {"id":"R05","status":"full","gap":""},
+  {"id":"R06","status":"full","gap":""},
+  {"id":"R07","status":"full","gap":""},
+  {"id":"R08","status":"full","gap":""},
+  {"id":"R09","status":"full","gap":""},
+  {"id":"R10","status":"full","gap":""},
+  {"id":"R11","status":"full","gap":""},
+  {"id":"R12","status":"full","gap":""},
+  {"id":"R13","status":"full","gap":""},
+  {"id":"R14","status":"full","gap":""},
+  {"id":"R15","status":"full","gap":""},
+  {"id":"R16","status":"full","gap":""},
+  {"id":"R17","status":"full","gap":""},
+  {"id":"R18","status":"missing","gap":"没有模板适用性判断和探索性任务的非模板分支。"},
+  {"id":"R19","status":"full","gap":""},
+  {"id":"R20","status":"partial","gap":"可能重复询问非阻塞的三要素。"}
+]

@@ -1,0 +1,37 @@
+{
+  "rubric": {
+    "requirements_fidelity": 30,
+    "trigger_behavior": 30,
+    "architecture_and_content": 25,
+    "validation_and_maintainability": 15
+  },
+  "old_prompt_optimizer": {
+    "requirements_fidelity": 28.1,
+    "trigger_behavior": 25.9,
+    "architecture_and_content": 8.5,
+    "validation_and_maintainability": 0.0,
+    "total": 62.5
+  },
+  "scheme_a_before_manual_alignment": {
+    "requirements_fidelity": 17.9,
+    "trigger_behavior": 29.9,
+    "architecture_and_content": 23.0,
+    "validation_and_maintainability": 7.0,
+    "total": 77.8
+  },
+  "final_suite": {
+    "requirements_fidelity": 30.0,
+    "trigger_behavior": 30.0,
+    "architecture_and_content": 24.5,
+    "validation_and_maintainability": 13.0,
+    "total": 97.5,
+    "missing_points": [
+      "No production invocation telemetry is available yet."
+    ]
+  },
+  "improvement": {
+    "absolute_points_vs_old": 35.0,
+    "relative_percent_vs_old": 56.0,
+    "absolute_points_vs_scheme_a_before_manual_alignment": 19.7
+  }
+}

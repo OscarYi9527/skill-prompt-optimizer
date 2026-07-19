@@ -1,0 +1,7 @@
+interface:
+  display_name: "AI Answer Critic"
+  short_description: "按明确请求审查一段 AI 回答"
+  default_prompt: "Use $ai-answer-critic to audit this AI answer, separate proven flaws from open questions, and generate evidence-based follow-ups."
+
+policy:
+  allow_implicit_invocation: true

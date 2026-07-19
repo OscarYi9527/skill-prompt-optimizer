@@ -1,70 +1,64 @@
-# prompt-optimizer
+# AI Conversation Skills
 
-面向 **Codex** 的对话质量优化 skill。它会在两个时机介入：
+原来的 `prompt-optimizer` 同时承担需求澄清、AI 回答审查和重复 Bug
+诊断，触发范围过宽。现在拆分为三个单一职责的 Codex Skill：
 
-1. **提问前**：把模糊需求、方案先行的问题，重定义成更适合 AI 执行或分析的输入
-2. **拿到 AI 回答后**：识别笼统词、结论跳跃、隐含前提，生成可直接复制的追问
+| Skill | 只处理 |
+|---|---|
+| `request-refiner` | 用户明确要求改写提示词/任务说明，或要求先澄清再执行 |
+| `ai-answer-critic` | 用户明确要求审查一段 AI 回答 |
+| `debug-diagnosis-reset` | 已有修复尝试但相同 Bug 仍存在，需要重置诊断 |
 
 ## 安装
 
-将本目录放到 Codex skills 目录下，例如：
+分别安装需要的 Skill，不要再安装仓库根目录：
 
 ```powershell
-Copy-Item -Recurse -Force . "$HOME\\.codex\\skills\\prompt-optimizer"
+$dest = Join-Path $HOME ".codex\skills"
+Copy-Item -Recurse -Force ".\skills\request-refiner" $dest
+Copy-Item -Recurse -Force ".\skills\ai-answer-critic" $dest
+Copy-Item -Recurse -Force ".\skills\debug-diagnosis-reset" $dest
 ```
 
-或仅复制核心文件：
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\\.codex\\skills\\prompt-optimizer\\references" | Out-Null
-New-Item -ItemType Directory -Force "$HOME\\.codex\\skills\\prompt-optimizer\\agents" | Out-Null
-Copy-Item .\\SKILL.md "$HOME\\.codex\\skills\\prompt-optimizer\\SKILL.md" -Force
-Copy-Item .\\references\\examples.md "$HOME\\.codex\\skills\\prompt-optimizer\\references\\examples.md" -Force
-Copy-Item .\\agents\\openai.yaml "$HOME\\.codex\\skills\\prompt-optimizer\\agents\\openai.yaml" -Force
-```
-
-## 它做什么
-
-### 提问前：从执行层提升到诊断层
-
-当用户直接跳到方案层、缺少事实描述或成功标准时，skill 会帮助：
-
-1. 识别隐藏前提
-2. 补全三要素：现象 / 成功标准 / 原因判断
-3. 判断更适合“一次给出”还是“分步执行”
-4. 推荐合适的追问方式
-5. 组装成可直接使用的优化提示词
-
-### 拿到回答后：把“看起来对”拆开检查
-
-当用户准备直接采纳 AI 回答时，skill 会帮助：
-
-1. 扫描笼统词、结论跳跃、隐含前提、反常现象
-2. 生成可复制的追问清单
-3. 提醒用户审查 AI 回答依赖的假设
-
-### 反复修 bug 仍未解决
-
-当用户连续多轮修同一个 bug 仍失败时，skill 会把问题从“继续改代码”拉回“重新诊断根因”。
-
-## Codex 适配点
-
-- 在 **Plan mode** 且工具可用时，优先使用 `request_user_input`
-- 在 **Default mode** 或工具不可用时，改用简短文字问题，不阻塞执行
-- 说明文案与安装路径使用 Codex 环境约定
-
-## 文件结构
+旧版有两个可能的安装位置。安装新版前应人工确认并清理同名旧副本：
 
 ```text
-prompt-optimizer/
-├── SKILL.md
-├── agents/
-│   └── openai.yaml
-└── references/
-    └── examples.md
+~/.agents/skills/prompt-optimizer
+~/.codex/skills/prompt-optimizer
 ```
 
-## 参考
+## 公司级质量门禁
 
-- 主说明：`./SKILL.md`
-- 示例：`./references/examples.md`
+本仓库将“示例必须写入”从建议提升为可校验标准。每个 Skill 必须包含：
+
+1. `SKILL.md` 内一个正例和一个边界负例。
+2. `references/examples.md` 内至少两个完整输入/输出示例。
+3. `references/trigger-evals.json` 内至少 20 个真实触发测试，正负例平衡。
+4. 负例必须是容易误触发的近邻任务，而不是无关问题。
+5. 明确的输出契约、Gotchas 和相邻 Skill 排除规则。
+
+完整标准见 [`standards/skill-authoring-standard.md`](standards/skill-authoring-standard.md)。
+
+运行仓库门禁：
+
+```powershell
+python .\scripts\validate_skills.py
+python .\scripts\check_install_conflicts.py
+```
+
+第二个命令用于发现仍会参与触发的旧 `prompt-optimizer` 或重复安装。旧 Skill
+仍存在时，新的 Debug Skill 可能被旧的“生成调试提示词”行为污染，因此不能把该环境的
+行为测试视为纯新版结果。
+
+## 设计依据
+
+- Codex 官方 `skill-creator`：目录、frontmatter、progressive disclosure。
+- Anthropic Skill Creator：正负触发集、近邻负例、保留集思路。
+- 本仓库公司级补充：示例和触发评测文件为必需品，不允许只写说明文档。
+
+原始方法论仍保留在 [`与AI高效交流规则手册.md`](与AI高效交流规则手册.md)，但不直接作为
+Skill 的触发规则。
+
+完整质量审查、开源对照和量化结果见：
+
+[`reports/skill-quality-audit-2026-07-20.md`](reports/skill-quality-audit-2026-07-20.md)

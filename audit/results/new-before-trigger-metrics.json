@@ -1,0 +1,394 @@
+{
+  "runs": [
+    {
+      "total": 48,
+      "routing_accuracy": 0.9791666666666666,
+      "trigger_precision": 1.0,
+      "trigger_recall": 0.9722222222222222,
+      "trigger_f1": 0.9859154929577464,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 35,
+        "fp": 0,
+        "fn": 1,
+        "tn": 12
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1": 0.9565217391304348
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "splits": {
+        "development": {
+          "total": 32,
+          "routing_accuracy": 0.96875,
+          "trigger_precision": 1.0,
+          "trigger_recall": 0.9583333333333334,
+          "trigger_f1": 0.9787234042553191,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 1,
+            "tn": 8
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "heldout": {
+          "total": 16,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        }
+      },
+      "run": "D:\\AI_prejoct\\skill-prompt-optimizer\\audit\\results\\new-before-round-1.json"
+    },
+    {
+      "total": 48,
+      "routing_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "trigger_f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "splits": {
+        "development": {
+          "total": 32,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "heldout": {
+          "total": 16,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        }
+      },
+      "run": "D:\\AI_prejoct\\skill-prompt-optimizer\\audit\\results\\new-before-round-2.json"
+    },
+    {
+      "total": 48,
+      "routing_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "trigger_f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "splits": {
+        "development": {
+          "total": 32,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "tn": 8
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        },
+        "heldout": {
+          "total": 16,
+          "routing_accuracy": 1.0,
+          "trigger_precision": 1.0,
+          "trigger_recall": 1.0,
+          "trigger_f1": 1.0,
+          "false_positive_rate": 0.0,
+          "confusion": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4
+          },
+          "per_label": {
+            "request-refiner": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "ai-answer-critic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "debug-diagnosis-reset": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          }
+        }
+      },
+      "run": "D:\\AI_prejoct\\skill-prompt-optimizer\\audit\\results\\new-before-round-3.json"
+    }
+  ],
+  "majority_vote": {
+    "total": 48,
+    "routing_accuracy": 1.0,
+    "trigger_precision": 1.0,
+    "trigger_recall": 1.0,
+    "trigger_f1": 1.0,
+    "false_positive_rate": 0.0,
+    "confusion": {
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12
+    },
+    "per_label": {
+      "request-refiner": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "ai-answer-critic": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "debug-diagnosis-reset": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "majority_vote_splits": {
+    "development": {
+      "total": 32,
+      "routing_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "trigger_f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 8
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "heldout": {
+      "total": 16,
+      "routing_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "trigger_f1": 1.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4
+      },
+      "per_label": {
+        "request-refiner": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ai-answer-critic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "debug-diagnosis-reset": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "ties": [],
+  "disagreements": {
+    "R03": {
+      "none": 1,
+      "request-refiner": 2
+    }
+  }
+}
