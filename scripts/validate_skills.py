@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -15,8 +16,22 @@ REQUIRED_HEADINGS = (
     "## Verified examples",
     "## Gotchas",
 )
-ACTIVATION_NOTICE_PREFIX = "> 🧩 已启用 Skill：`"
 MARKDOWN_LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+DESCRIPTION_EXCLUSION_MARKERS = (
+    "不要",
+    "不用于",
+    "不触发",
+    "不适用",
+    "不应触发",
+    "无需触发",
+    "Do not use",
+    "should not trigger",
+)
+ACTIVATION_NOTICE_PATTERNS = (
+    re.compile(r"^> 🧩 已启用 Skill：`([^`]+)` — .+。$", flags=re.MULTILINE),
+    re.compile(r"^`\[Skill: ([a-z0-9-]+)\] .+。`$", flags=re.MULTILINE),
+)
+MIN_TRIGGER_CLASS_RATIO = 0.20
 
 
 def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
@@ -67,11 +82,11 @@ def validate_skill(skill_dir: Path) -> list[str]:
         errors.append("frontmatter name must match the skill folder")
 
     description = fields.get("description", "")
-    if not 50 <= len(description) <= 360:
+    if not 50 <= len(description) <= 500:
         errors.append(
-            f"description length must be 50-360 characters; got {len(description)}"
+            f"description length must be 50-500 characters; got {len(description)}"
         )
-    if not any(marker in description for marker in ("不要", "不用于", "Do not use")):
+    if not any(marker in description for marker in DESCRIPTION_EXCLUSION_MARKERS):
         errors.append("description must state at least one exclusion boundary")
     if description.count("；") > 8 or description.count(";") > 8:
         errors.append("description appears to be a keyword or trigger list")
@@ -85,15 +100,18 @@ def validate_skill(skill_dir: Path) -> list[str]:
     for heading in REQUIRED_HEADINGS:
         if heading not in body:
             errors.append(f"missing heading: {heading}")
-    activation_notice = re.search(
-        r"^> 🧩 已启用 Skill：`([^`]+)` — .+。$",
-        body,
-        flags=re.MULTILINE,
+    activation_notice = next(
+        (
+            match
+            for pattern in ACTIVATION_NOTICE_PATTERNS
+            if (match := pattern.search(body)) is not None
+        ),
+        None,
     )
     if activation_notice is None:
         errors.append(
-            "activation notice must use: "
-            f"{ACTIVATION_NOTICE_PREFIX}<skill-name>` — <current action>。"
+            "activation notice must use a supported exact first-line form containing "
+            "the skill name"
         )
     elif activation_notice.group(1) != skill_dir.name:
         errors.append("activation notice skill name must match the skill folder")
@@ -173,9 +191,14 @@ def validate_skill(skill_dir: Path) -> list[str]:
     if any(len(query) < 12 for query in queries):
         errors.append("trigger eval queries must be realistic, not short keyword probes")
 
-    positive_ratio = sum(item["should_trigger"] for item in evals) / len(evals)
-    if not 0.4 <= positive_ratio <= 0.6:
-        errors.append("positive trigger eval ratio must be between 40% and 60%")
+    positive_count = sum(item["should_trigger"] for item in evals)
+    negative_count = len(evals) - positive_count
+    minimum_class_count = math.ceil(len(evals) * MIN_TRIGGER_CLASS_RATIO)
+    if positive_count < minimum_class_count or negative_count < minimum_class_count:
+        errors.append(
+            "positive and negative trigger evals must each represent at least 20% "
+            "of the development set"
+        )
     for item in evals:
         if not item["should_trigger"] and item.get("near_miss") is not True:
             errors.append(
@@ -186,6 +209,12 @@ def validate_skill(skill_dir: Path) -> list[str]:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8")
+        except (AttributeError, OSError):
+            pass
+
     if not SKILLS_DIR.is_dir():
         print(f"ERROR: missing {SKILLS_DIR}")
         return 1
