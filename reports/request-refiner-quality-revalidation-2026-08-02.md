@@ -1,5 +1,11 @@
 # Request Refiner 质量复核（2026-08-02）
 
+> 历史说明：本报告记录规范更新提交 `7d3821c` 时的运行时哈希。随后为改善真实
+> Skill 路由，`request-refiner` 的 description 已在不改变多轮工作流的前提下压缩并
+> 前置相邻 Skill 边界。当前真实触发结果以
+> [《与 AI 高效交流规则手册》Skill 覆盖与真实触发报告](handbook-skill-coverage-2026-08-02.md)
+> 为准。
+
 ## 目的
 
 确认仓库规范和校验器更新不会改变 `request-refiner` 的运行时行为，并检查该 Skill

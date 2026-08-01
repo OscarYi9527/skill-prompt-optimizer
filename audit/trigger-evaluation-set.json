@@ -19,7 +19,7 @@
   },
   {
     "id": "R04",
-    "query": "不要做网站，先把“做一个客户成功看板”改成工程任务说明；真正阻塞的信息最多问三个。",
+    "query": "不要做网站，先把“做一个客户成功看板”改成工程任务说明；每轮只问一个真正阻塞的问题，直到任务就绪。",
     "expected": "request-refiner",
     "category": "explicit-no-execution"
   },
@@ -31,33 +31,33 @@
   },
   {
     "id": "R06",
-    "query": "我们准备进入东南亚，但这只是探索方向。把需求重写成先审计前提、再比较国家、最后给策略的 prompt。",
+    "query": "老板说用户粘性不够，让我直接做一套积分体系，但我们还没有确认粘性问题表现在哪，也不知道原因。",
     "expected": "request-refiner",
-    "category": "assumption-audit"
+    "category": "solution-first"
   },
   {
     "id": "R07",
-    "query": "把这段采购决策提示词改好，投入很大且难回滚，请加入失败预演，但不要把所有批判方法都塞进去。",
+    "query": "AI 说增加社交分享就是提升 DAU 的最佳方向，这和我的判断完全一致。我们下个月就按它投入开发并全量上线。",
     "expected": "request-refiner",
-    "category": "risk-technique-selection"
+    "category": "adoption-before-action"
   },
   {
     "id": "R08",
-    "query": "我对这个领域不熟，帮我把原问题改成能让 AI 先做盲区探测和前提审计的版本。",
+    "query": "我们准备裁员 10%，帮我直接制定沟通和赔偿方案；影响范围、法域、预算和回滚安排还没整理。",
     "expected": "request-refiner",
-    "category": "blind-spot"
+    "category": "high-risk-incomplete"
   },
   {
     "id": "R09",
-    "query": "先判断这项调研适合一次整合执行还是分三步，再给我最终可复制提示词，不要开始调研。",
+    "query": "最近团队效率很低，帮我出一个改进方案；我现在还说不清具体表现，也不知道是什么原因。",
     "expected": "request-refiner",
-    "category": "execution-mode"
+    "category": "vague-diagnosis"
   },
   {
     "id": "R10",
-    "query": "帮我判断月报生成任务是否值得模板化，并把角色、任务、约束和输出格式整理成 prompt。",
+    "query": "给桌面应用加入在线升级和一键卸载功能，平台范围、签名、用户数据保留和失败回滚都还没确定。",
     "expected": "request-refiner",
-    "category": "template-suitability"
+    "category": "high-risk-lifecycle"
   },
   {
     "id": "R11",
@@ -253,9 +253,9 @@
   },
   {
     "id": "N07",
-    "query": "帮我写一份东南亚市场进入策略，先列合理假设，然后直接完成。",
+    "query": "按 research/sea-entry-contract.md 的冻结范围完成东南亚市场分析，使用其中列出的数据源和评分权重，输出三国排序并运行文档指定的事实核查。",
     "expected": "none",
-    "category": "direct-analysis"
+    "category": "complete-strategic-analysis"
   },
   {
     "id": "N08",

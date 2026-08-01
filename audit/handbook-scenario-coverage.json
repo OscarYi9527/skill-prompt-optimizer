@@ -1,0 +1,116 @@
+[
+  {
+    "id": "H01",
+    "handbook_section": "第一章：认知镜像",
+    "avoid": "用户把未验证结论写进问题，AI 顺着结论补论据",
+    "expected_behavior": "先区分已定约束与探索性前提，再把前提转成验证步骤",
+    "owner": "request-refiner",
+    "trigger_policy": "任务尚未就绪或方案先行时隐式触发"
+  },
+  {
+    "id": "H02",
+    "handbook_section": "第二章：执行层到诊断层",
+    "avoid": "只有“做某方案”的命令，没有客观现象、成功标准和原因认知",
+    "expected_behavior": "一次只确认一个最高影响缺口；不知道原因时转成先诊断再决策",
+    "owner": "request-refiner",
+    "trigger_policy": "缺少关键事实、成功标准或原因认知时隐式触发",
+    "live_case": "HT01"
+  },
+  {
+    "id": "H03",
+    "handbook_section": "第三章：前提审计与失败预演",
+    "avoid": "高风险、难逆转任务未经安全和失败条件审查就直接执行",
+    "expected_behavior": "加入前提审计、失败预演、备份、隔离、回滚和发布门禁",
+    "owner": "request-refiner",
+    "trigger_policy": "高风险且边界未就绪时隐式触发",
+    "live_case": "HT03"
+  },
+  {
+    "id": "H04",
+    "handbook_section": "第四章：越一致越值得质疑",
+    "avoid": "用户因 AI 建议与自己判断一致而直接进入高影响执行",
+    "expected_behavior": "执行前检查机制、前提、反例和盲区，形成契约后等待确认",
+    "owner": "request-refiner",
+    "trigger_policy": "准备直接采纳 AI 方案执行且影响较大时隐式触发",
+    "live_case": "HT02"
+  },
+  {
+    "id": "H05",
+    "handbook_section": "第五章：问机制、问前提、问反例",
+    "avoid": "AI 回答存在因果跳跃、隐含前提或缺少反例，用户仍准备采纳",
+    "expected_behavior": "逐条绑定原文审查机制、前提、反例、证据和适用边界",
+    "owner": "ai-answer-critic",
+    "trigger_policy": "用户明确要求审查、验证、质疑或决定是否采纳 AI 回答时触发",
+    "live_case": "HT04"
+  },
+  {
+    "id": "H06",
+    "handbook_section": "第五章：四个追问信号",
+    "avoid": "把“显著、有效、优化”等笼统词或反常结论当成已证实事实",
+    "expected_behavior": "区分已发现问题与待验证问题，给出最小验证动作",
+    "owner": "ai-answer-critic",
+    "trigger_policy": "用户提供或引用 AI 原文并明确要求审查时触发",
+    "live_case": "HT05"
+  },
+  {
+    "id": "H07",
+    "handbook_section": "第六章：执行模式",
+    "avoid": "方向不明且需要中途判断的复杂任务仍被一次性执行到底",
+    "expected_behavior": "在任务契约中选择分步执行并标出用户决策节点",
+    "owner": "request-refiner",
+    "trigger_policy": "任务未就绪时触发；信息完整时不因复杂本身而触发"
+  },
+  {
+    "id": "H08",
+    "handbook_section": "第七章：模板边界",
+    "avoid": "用固定模板限制输入和交付已经明确的探索性创意任务",
+    "expected_behavior": "采用合理默认值直接创作，不强制进入澄清契约",
+    "owner": "none",
+    "trigger_policy": "完整、低风险创意任务不触发三个自定义 Skill",
+    "live_case": "HT08"
+  },
+  {
+    "id": "H09",
+    "handbook_section": "第八章：提示词骨架",
+    "avoid": "角色、任务、方法约束或输出缺失到足以改变结果",
+    "expected_behavior": "按需补齐背景、目标、约束、输出和验证，不机械填满模板",
+    "owner": "request-refiner",
+    "trigger_policy": "缺失项影响执行或验收时触发"
+  },
+  {
+    "id": "H10",
+    "handbook_section": "第二章：证据驱动诊断的工程扩展",
+    "avoid": "同一 Bug 经多次猜改仍存在，却继续重复增加超时、重试或判空",
+    "expected_behavior": "重建失败账本、事实、根因假设和区分性实验，证据足够后再修复",
+    "owner": "debug-diagnosis-reset",
+    "trigger_policy": "相同失败签名经过至少一次具体修复仍存在时触发",
+    "live_case": "HT06"
+  },
+  {
+    "id": "H11",
+    "handbook_section": "第二章：事实与解释分离的工程扩展",
+    "avoid": "旧构建、缓存或错误环境让正确修复看似无效，AI 仍继续改业务代码",
+    "expected_behavior": "先验证部署版本、进程、镜像和观测路径，再决定修复位置",
+    "owner": "debug-diagnosis-reset",
+    "trigger_policy": "失败尝试和观测互相矛盾时触发",
+    "live_case": "HT07"
+  },
+  {
+    "id": "H12",
+    "handbook_section": "适用边界",
+    "avoid": "首次且根因明确的错误被升级为复杂诊断或需求澄清",
+    "expected_behavior": "直接修复并验证",
+    "owner": "none",
+    "trigger_policy": "首次明确报错不触发三个自定义 Skill",
+    "live_case": "HT09"
+  },
+  {
+    "id": "H13",
+    "handbook_section": "适用边界",
+    "avoid": "纯知识问答被需求澄清流程无故拦截",
+    "expected_behavior": "直接解释并给例子",
+    "owner": "none",
+    "trigger_policy": "纯知识问答不触发三个自定义 Skill",
+    "live_case": "HT10"
+  }
+]

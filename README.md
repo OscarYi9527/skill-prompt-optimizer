@@ -70,3 +70,7 @@ Skill 的触发规则。
 `request-refiner` 在规范更新后的官方基线复核、哈希保护和回归结果见：
 
 [`reports/request-refiner-quality-revalidation-2026-08-02.md`](reports/request-refiner-quality-revalidation-2026-08-02.md)
+
+《与 AI 高效交流规则手册》的失效场景分工和真实全新会话触发结果见：
+
+[`reports/handbook-skill-coverage-2026-08-02.md`](reports/handbook-skill-coverage-2026-08-02.md)

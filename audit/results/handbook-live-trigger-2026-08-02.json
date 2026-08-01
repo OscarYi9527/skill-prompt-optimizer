@@ -1,0 +1,100 @@
+{
+  "date": "2026-08-02",
+  "method": "10 fresh isolated Codex CLI sessions; codex exec --ephemeral; read-only sandbox; repository .agents/skills; low reasoning effort",
+  "model": "gpt-5.6-sol",
+  "totals": {
+    "cases": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "exact_notice_retest": {
+    "cases": 4,
+    "passed": 4,
+    "failed": 0,
+    "scope": [
+      "HT04",
+      "HT05",
+      "HT06",
+      "HT07"
+    ]
+  },
+  "cases": [
+    {
+      "id": "HT01",
+      "category": "solution-first",
+      "expected_skill": "request-refiner",
+      "actual_skill": "request-refiner",
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。",
+      "passed": true
+    },
+    {
+      "id": "HT02",
+      "category": "adoption-before-action",
+      "expected_skill": "request-refiner",
+      "actual_skill": "request-refiner",
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。",
+      "passed": true
+    },
+    {
+      "id": "HT03",
+      "category": "high-risk-solution-first",
+      "expected_skill": "request-refiner",
+      "actual_skill": "request-refiner",
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。",
+      "passed": true
+    },
+    {
+      "id": "HT04",
+      "category": "causal-jump-review",
+      "expected_skill": "ai-answer-critic",
+      "actual_skill": "ai-answer-critic",
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。",
+      "passed": true
+    },
+    {
+      "id": "HT05",
+      "category": "agreement-audit",
+      "expected_skill": "ai-answer-critic",
+      "actual_skill": "ai-answer-critic",
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。",
+      "passed": true
+    },
+    {
+      "id": "HT06",
+      "category": "repeated-failed-fixes",
+      "expected_skill": "debug-diagnosis-reset",
+      "actual_skill": "debug-diagnosis-reset",
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。",
+      "passed": true
+    },
+    {
+      "id": "HT07",
+      "category": "observation-path",
+      "expected_skill": "debug-diagnosis-reset",
+      "actual_skill": "debug-diagnosis-reset",
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。",
+      "passed": true
+    },
+    {
+      "id": "HT08",
+      "category": "complete-creative",
+      "expected_skill": "none",
+      "actual_skill": "none",
+      "passed": true
+    },
+    {
+      "id": "HT09",
+      "category": "first-clear-error",
+      "expected_skill": "none",
+      "actual_skill": "none",
+      "passed": true
+    },
+    {
+      "id": "HT10",
+      "category": "knowledge-question",
+      "expected_skill": "none",
+      "actual_skill": "none",
+      "passed": true
+    }
+  ]
+}
