@@ -1,7 +1,7 @@
 interface:
   display_name: "Request Refiner"
-  short_description: "按明确请求改写提示词或任务说明"
-  default_prompt: "Use $request-refiner to rewrite this task brief into a precise, copy-ready prompt without executing it yet."
+  short_description: "按需确认并生成可验收任务契约"
+  default_prompt: "Use $request-refiner to ask the minimum necessary questions, one at a time, stop immediately when the readiness gate passes, use explicit recommended defaults for secondary choices, then present the final task contract and wait for approval."
 
 policy:
   allow_implicit_invocation: true

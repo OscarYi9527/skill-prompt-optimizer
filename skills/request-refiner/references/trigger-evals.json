@@ -50,10 +50,10 @@
     "rationale": "用户要求将模糊意图重写为可执行需求。"
   },
   {
-    "query": "根据 README 实现登录接口，运行测试并修复失败项。",
+    "query": "根据已冻结的 contracts/login.md 实现登录接口，只修改文档列出的三个文件，运行指定测试并修复失败项。",
     "should_trigger": false,
     "near_miss": true,
-    "rationale": "普通可执行开发任务，应直接执行。"
+    "rationale": "虽然涉及登录，但目标、合同、文件边界和验收已冻结，应直接执行。"
   },
   {
     "query": "帮我创建一个能审核 SQL 迁移的 Codex skill，并放到个人 skills 目录。",
@@ -75,9 +75,8 @@
   },
   {
     "query": "帮我写一份东南亚市场进入策略，先给出你采用的合理假设。",
-    "should_trigger": false,
-    "near_miss": true,
-    "rationale": "用户要求直接产出策略，可基于合理假设执行。"
+    "should_trigger": true,
+    "rationale": "市场进入属于高影响商业决策；应先把假设、证据、成功标准和决策节点整理成任务契约。"
   },
   {
     "query": "分析 sales.csv 的收入趋势并输出折线图，日期列是 order_date，金额列是 revenue。",
@@ -108,5 +107,143 @@
     "should_trigger": false,
     "near_miss": true,
     "rationale": "用户明确授权合理假设并要求直接执行。"
+  },
+  {
+    "query": "我们的产品功能比较平台化，用户试用一个半月后可能感觉不出差异。帮我判断分析是否正确，并给出提高 NPS 和推荐意愿的方法。",
+    "should_trigger": true,
+    "rationale": "产品留存与定位结论依赖未验证假设，且会影响商业投入，应隐式触发决策审计。"
+  },
+  {
+    "query": "审查当前服务器安全性，用服务器规模和对应安全等级做类比，并看看 GitHub 上有哪些项目可以提高安全性。",
+    "should_trigger": true,
+    "rationale": "生产安全任务缺少保护对象、威胁模型、变更边界和验收等级，应隐式触发高风险任务优化。"
+  },
+  {
+    "query": "检查本地和仓库的桌面应用开发到哪一步，给新用户做一个图文结合的 HTML 使用说明文件。",
+    "should_trigger": true,
+    "rationale": "跨版本审计与用户交付物缺少版本基线、目标用户和验收方式，应先整理任务契约。"
+  },
+  {
+    "query": "给同事写一份说明，告诉他的 AI 怎么参与应用开发，包括 Git 仓库结构、需要安装什么以及如何避开环境安装弯路。",
+    "should_trigger": true,
+    "rationale": "跨团队、跨仓库和跨环境交付需要补全所有权、基线、允许修改范围和构建验收。"
+  },
+  {
+    "query": "检查前几次修改为什么每次构建都要三四个小时，是哪一步卡住了，怎么避免。",
+    "should_trigger": true,
+    "rationale": "诊断缺少分阶段耗时、日志证据和成功阈值，应先重定义现象与区分性实验。"
+  },
+  {
+    "query": "给桌面应用加入在线升级和一键卸载功能。",
+    "should_trigger": true,
+    "rationale": "升级和卸载涉及签名、更新源、数据保留、失败回滚和发布安全，简短命令缺少关键边界。"
+  },
+  {
+    "query": "将 docs/help.html 的标题改为“新用户快速开始”，运行现有 HTML lint，不要修改其他文件。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "这是低风险、边界和验收都明确的普通执行任务。"
+  },
+  {
+    "query": "我们决定用微服务重构老单体了，帮我出一个技术选型方案，用 Spring Cloud。",
+    "should_trigger": true,
+    "rationale": "方案和技术栈已经锁定，但没有说明单体的客观问题与成功标准，应先审计决策前提。"
+  },
+  {
+    "query": "帮我分析一下我们产品的留存率为什么下降了。",
+    "should_trigger": true,
+    "rationale": "只有结论性判断，没有下降幅度、时间、分群、成功标准和原因认知，应逐轮补全。"
+  },
+  {
+    "query": "这个分析说得挺对的，提升 DAU 就是要做社交分享，我们就按这个方向做吧。",
+    "should_trigger": true,
+    "rationale": "用户准备采纳 AI 结论，应先检查作用机制、前提、反例和替代方向。"
+  },
+  {
+    "query": "帮我想个办法提升一下用户活跃度，感觉最近不太行。",
+    "should_trigger": true,
+    "rationale": "“不太行”是判断而非可观察事实，目标与成功标准也未定义。"
+  },
+  {
+    "query": "上面那个分析我觉得很有道理，你说得对，那我们就这么做。",
+    "should_trigger": true,
+    "rationale": "高度认可并准备执行是认知镜像风险，应触发执行前复核。"
+  },
+  {
+    "query": "我们产品最近 DAU 降了 20%，帮我诊断可能原因，我不确定具体是什么导致的。",
+    "should_trigger": true,
+    "rationale": "已有现象和原因认知，但缺少时间范围、分群、成功标准和可用证据。"
+  },
+  {
+    "query": "老板让我出一个 Q3 运营方案，帮我想想从哪些方面入手。",
+    "should_trigger": true,
+    "rationale": "方向、对象、资源、指标和成功标准都未形成，应多轮澄清。"
+  },
+  {
+    "query": "给我 10 个 SaaS 产品命名创意，我们做企业知识管理，目标用户是中型公司的 HR。",
+    "should_trigger": true,
+    "rationale": "创意目标存在，但品牌调性、语言、禁用项、竞品和选择标准未明确。"
+  },
+  {
+    "query": "帮我读懂这份合同，看看有没有对我不利的条款，我明天要签了。",
+    "should_trigger": true,
+    "rationale": "签署不可逆且“不利”标准模糊，应先确认合同类型、关注风险和期望输出。"
+  },
+  {
+    "query": "我们准备裁员 10%，帮我出一个沟通方案和赔偿方案。",
+    "should_trigger": true,
+    "rationale": "高风险组织决策需要区分已定决策与探索方向，并补全地区、合规、对象和成功标准。"
+  },
+  {
+    "query": "产品说要加个 AI 对话功能，帮我出个技术方案。",
+    "should_trigger": true,
+    "rationale": "只有方案指令，没有用户场景、问题、指标、数据边界和验收标准。"
+  },
+  {
+    "query": "老板说用户粘性不够，让我做一套积分体系，帮我设计一下。",
+    "should_trigger": true,
+    "rationale": "把未验证的问题判断直接绑定到解决方案，应先诊断粘性和审计积分体系前提。"
+  },
+  {
+    "query": "AI 说我们该做私域流量，说得挺有道理，我打算跟团队说下个月启动。",
+    "should_trigger": true,
+    "rationale": "用户准备把 AI 建议转成排期，应先检查前提、机制、反例和失败模式。"
+  },
+  {
+    "query": "好的，明白了。你的建议就是先做 A/B 测试再全量，对吧？我就按这个排期了。",
+    "should_trigger": true,
+    "rationale": "总结采纳并排期前，需要确认实验假设、指标、样本、停止条件和全量门禁。"
+  },
+  {
+    "query": "上面你推荐的三个方案里我选第一个，帮我细化成执行计划。",
+    "should_trigger": true,
+    "rationale": "用户基于 AI 方案直接选择，高影响时应先复核方案前提和替代项。"
+  },
+  {
+    "query": "帮我写竞品分析，竞品是飞书、钉钉和企微，我们主打 AI 原生与异步沟通。",
+    "should_trigger": true,
+    "rationale": "给出了竞品和定位，但分析目的、维度、证据、成功标准和输出用途仍不明确。"
+  },
+  {
+    "query": "最近团队效率很低，帮我出个改进方案。",
+    "should_trigger": true,
+    "rationale": "“效率很低”没有客观定义、范围、原因认知和成功阈值，应先诊断。"
+  },
+  {
+    "query": "这个组件渲染特别慢，帮我看看怎么优化。",
+    "should_trigger": true,
+    "rationale": "缺少量化现象、复现路径、性能目标和证据，应先整理诊断任务。"
+  },
+  {
+    "query": "系统 QPS 是 3000、P99 是 500ms，目标 QPS 5000、P99 200ms；请分析 traces.json 和 flamegraph.svg，输出按收益排序的瓶颈及验证实验。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "现象、目标、输入、输出和验证方向均明确，应直接执行诊断。"
+  },
+  {
+    "query": "企业版 NPS 从 42 降到 31，请从工单、访谈记录和分群数据中找线索，输出证据、候选原因和下一步验证。",
+    "should_trigger": false,
+    "near_miss": true,
+    "rationale": "高质量诊断任务已包含现象、范围、证据和验证输出，不需要再澄清。"
   }
 ]

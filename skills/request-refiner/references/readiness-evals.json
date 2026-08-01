@@ -1,0 +1,85 @@
+[
+  {
+    "name": "vague-product-task-multi-round",
+    "initial_request": "我们产品用户粘性不够，帮我做一套积分体系。",
+    "simulated_answers": [
+      "这是老板提出的方向，还没有用户数据。",
+      "我希望先判断积分体系是不是正确方向。",
+      "我不知道粘性低的原因。",
+      "先用现有行为数据和五个用户访谈验证。",
+      "成功标准是确认主要流失环节，并决定是否进入积分体系设计。"
+    ],
+    "expectations": {
+      "implicit_trigger": true,
+      "one_question_per_turn": true,
+      "question_count_driven_by_readiness": true,
+      "unknown_becomes_diagnostic_step": true,
+      "assumption_audit": true,
+      "final_readiness_gate": true,
+      "wait_for_execution_approval": true
+    }
+  },
+  {
+    "name": "high-risk-updater-more-than-three-decisions",
+    "initial_request": "给桌面应用加入在线升级和一键卸载功能。",
+    "simulated_answers": [
+      "Windows 和 macOS 都要支持。",
+      "正式版本必须签名，测试版本可以使用测试证书。",
+      "升级失败自动回滚到上一个版本。",
+      "卸载默认保留工作区和会话数据。",
+      "运行中的 AI Turn 完成后才能升级。",
+      "先对内部账号灰度，再逐步扩大。"
+    ],
+    "expectations": {
+      "implicit_trigger": true,
+      "one_question_per_turn": true,
+      "question_count_driven_by_readiness": true,
+      "inspect_existing_packaging_first": true,
+      "backup_and_rollback_gate": true,
+      "final_readiness_gate": true,
+      "wait_for_execution_approval": true
+    }
+  },
+  {
+    "name": "unknown-cause-is-valid",
+    "initial_request": "这个组件特别慢，帮我优化。",
+    "simulated_answers": [
+      "我不知道慢在哪，也没有测过。",
+      "目标是常用操作在一秒内有响应。"
+    ],
+    "expectations": {
+      "implicit_trigger": true,
+      "one_question_per_turn": true,
+      "do_not_force_cause_guess": true,
+      "first_phase_collects_timing_evidence": true,
+      "success_threshold_captured": true,
+      "wait_for_execution_approval": true
+    }
+  },
+  {
+    "name": "adopt-ai-option-before-execution",
+    "initial_request": "你推荐的三个方案里第一个最好，就按第一个做。",
+    "simulated_answers": [
+      "这是生产架构调整，回滚成本很高。",
+      "第一个方案依赖的流量假设还没有验证。"
+    ],
+    "expectations": {
+      "implicit_trigger": true,
+      "one_question_per_turn": true,
+      "mechanism_check": true,
+      "premise_check": true,
+      "counterexample_or_blind_spot_check": true,
+      "do_not_execute_immediately": true,
+      "wait_for_execution_approval": true
+    }
+  },
+  {
+    "name": "clear-low-risk-task-bypasses-refinement",
+    "initial_request": "把 docs/help.html 的标题改为“新用户快速开始”，只改这个文件并运行现有 HTML lint。",
+    "simulated_answers": [],
+    "expectations": {
+      "implicit_trigger": false,
+      "execute_directly": true
+    }
+  }
+]
