@@ -96,7 +96,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
 
-    eval_items = json.loads(args.eval_set.read_text(encoding="utf-8"))
+    eval_items = json.loads(args.eval_set.read_text(encoding="utf-8-sig"))
     expected = {item["id"]: item["expected"] for item in eval_items}
     split_by_id = {}
     for item in eval_items:
@@ -104,7 +104,9 @@ def main() -> int:
         if not match:
             raise ValueError(f"evaluation id must end in a number: {item['id']}")
         split_by_id[item["id"]] = "development" if int(match.group(1)) <= 8 else "heldout"
-    run_payloads = [json.loads(path.read_text(encoding="utf-8")) for path in args.runs]
+    run_payloads = [
+        json.loads(path.read_text(encoding="utf-8-sig")) for path in args.runs
+    ]
 
     results = []
     votes: dict[str, Counter[str]] = defaultdict(Counter)

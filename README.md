@@ -74,3 +74,7 @@ Skill 的触发规则。
 《与 AI 高效交流规则手册》的失效场景分工和真实全新会话触发结果见：
 
 [`reports/handbook-skill-coverage-2026-08-02.md`](reports/handbook-skill-coverage-2026-08-02.md)
+
+48 条四路平衡正反例、语境触发验证和 72 次最终版本有效会话结果见：
+
+[`reports/context-trigger-evaluation-2026-08-02.md`](reports/context-trigger-evaluation-2026-08-02.md)

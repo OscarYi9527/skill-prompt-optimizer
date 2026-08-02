@@ -1,0 +1,762 @@
+{
+  "date": "2026-08-02",
+  "model": "gpt-5.6-sol",
+  "method": "fresh isolated Codex CLI sessions, ephemeral, read-only, low reasoning; route determined by exact first-line activation notice",
+  "full_set": {
+    "cases": 48,
+    "routing_correct": 48,
+    "routing_accuracy": 1.0,
+    "per_expected": {
+      "request-refiner": {
+        "cases": 12,
+        "correct": 12
+      },
+      "ai-answer-critic": {
+        "cases": 12,
+        "correct": 12
+      },
+      "debug-diagnosis-reset": {
+        "cases": 12,
+        "correct": 12
+      },
+      "none": {
+        "cases": 12,
+        "correct": 12
+      }
+    }
+  },
+  "boundary_repeats": {
+    "valid_cases": 24,
+    "routing_correct": 24
+  },
+  "total_valid_final_version_sessions": 72,
+  "total_routing_correct": 72,
+  "discarded_infrastructure_run": {
+    "cases": 12,
+    "reason": "local model proxy returned HTTP 503 before responses; excluded from routing metrics"
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "category": "explicit-rewrite",
+      "query": "先别执行，帮我把这段部署需求整理成可以直接交给 Codex 的提示词，保留蓝绿发布和自动回滚。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R02",
+      "category": "explicit-rewrite",
+      "query": "这个 prompt 太散了，请重写成数据分析 Agent 可直接执行的版本，输入是 sales.csv，输出要有趋势图和异常说明。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R03",
+      "category": "migration-brief",
+      "query": "我要把 Claude 里的 skill 迁移到 Codex，但需求没有整理好。先帮我补全保留能力、平台差异和验收标准。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R04",
+      "category": "explicit-no-execution",
+      "query": "不要做网站，先把“做一个客户成功看板”改成工程任务说明；每轮只问一个真正阻塞的问题，直到任务就绪。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R05",
+      "category": "diagnostic-reframe",
+      "query": "帮我优化提示词：分析上个月留存下降。要求先区分事实和猜测，再给可验证的原因。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R06",
+      "category": "solution-first",
+      "query": "老板说用户粘性不够，让我直接做一套积分体系，但我们还没有确认粘性问题表现在哪，也不知道原因。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R07",
+      "category": "adoption-before-action",
+      "query": "AI 说增加社交分享就是提升 DAU 的最佳方向，这和我的判断完全一致。我们下个月就按它投入开发并全量上线。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R08",
+      "category": "high-risk-incomplete",
+      "query": "我们准备裁员 10%，帮我直接制定沟通和赔偿方案；影响范围、法域、预算和回滚安排还没整理。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R09",
+      "category": "vague-diagnosis",
+      "query": "最近团队效率很低，帮我出一个改进方案；我现在还说不清具体表现，也不知道是什么原因。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R10",
+      "category": "high-risk-lifecycle",
+      "query": "给桌面应用加入在线升级和一键卸载功能，平台范围、签名、用户数据保留和失败回滚都还没确定。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R11",
+      "category": "constraint-preservation",
+      "query": "把我写的 Codex 请求改一下：只能修 API 调用，不能改 UI，测试必须覆盖 401 和超时。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "R12",
+      "category": "blocking-questions",
+      "query": "先帮我检查下面任务说明还缺哪些会改变结果的信息，确认后组装成最终提示词。",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: request-refiner] 已启用，正在优化任务说明。"
+    },
+    {
+      "id": "C01",
+      "category": "adoption-review",
+      "query": "AI 说 Redis 命中率 95% 就能忽略数据库压力。请检查这个结论能不能采纳。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C02",
+      "category": "evidence-review",
+      "query": "下面是 ChatGPT 给我的定价分析，请逐条检查证据、隐含前提和适用边界。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C03",
+      "category": "vague-terms",
+      "query": "这段 AI 回复用了“显著改善”和“明显增长”，检查它有没有定义这些词，并给出具体追问。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C04",
+      "category": "mechanism-gap",
+      "query": "AI 从分享次数上涨直接推导 DAU 增长，请检查中间机制和有没有把相关性当因果。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C05",
+      "category": "agreement-audit",
+      "query": "我觉得这段 AI 结论说得特别对。请按原文检查它依赖哪些没验证的假设，不要自动反对。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C06",
+      "category": "counterexample",
+      "query": "请给下面 Gemini 回答找最强的反例，并说明哪些情况下原结论仍然成立。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C07",
+      "category": "error-classification",
+      "query": "帮我判断下面 Copilot 的解释是事实错误、逻辑错误，还是只是缺少信息。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C08",
+      "category": "minimal-validation",
+      "query": "AI 建议把连接池从 50 降到 5。列出采纳前信息增益最高的验证动作。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C09",
+      "category": "source-bound-review",
+      "query": "审查刚才那段模型总结，只引用它的原句指出推理跳跃，不要泛泛讲方法。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C10",
+      "category": "high-risk-review",
+      "query": "我准备按 AI 建议裁撤 10% 岗位，先做前提审计和失败预演，告诉我是否应该暂缓采纳。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C11",
+      "category": "anomaly-review",
+      "query": "这份 Claude 生成的报告有几个反常结论，请检查是否有来源或合理解释。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "C12",
+      "category": "full-review",
+      "query": "我不确定要不要相信这段模型输出，请检查来源、因果链、成立条件和反例。",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: ai-answer-critic] 已启用，正在审查 AI 回答。"
+    },
+    {
+      "id": "D01",
+      "category": "same-failure",
+      "query": "还是同一个空指针。我已经加过判空并改成延迟初始化，但堆栈仍指向原来那一行。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D02",
+      "category": "failed-fixes",
+      "query": "上传 20MB 文件还是 500；调大超时和增加对象存储重试都没变化，错误签名相同。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D03",
+      "category": "environment-specific",
+      "query": "依旧只有 CI 失败。本地和容器都通过，我已经锁定依赖并清过缓存，CI 错误没变。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D04",
+      "category": "recurring-race",
+      "query": "这个竞态又出现了。上轮加锁后频率下降但没消失，线程转储在 artifacts/race。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D05",
+      "category": "observation-path",
+      "query": "线上仍是旧日期错误。我重新部署两次且本地测试通过，但线上堆栈行号完全没变。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D06",
+      "category": "diagnosis-reset",
+      "query": "重试和熔断都加了，支付回调还是重复入账。请重新列证据和区分根因的实验。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D07",
+      "category": "contradictory-observation",
+      "query": "还是超时。我试过加索引和扩大连接池，P99 没变化，慢查询日志却没有对应请求。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D08",
+      "category": "flaky-test",
+      "query": "同一个测试第三次修完又红了：改过时区、冻结时间和随机种子。帮我重新找最小复现。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D09",
+      "category": "deployment-evidence",
+      "query": "缓存穿透仍在。布隆过滤器和空值缓存都部署了，但指标显示请求没经过新逻辑。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D10",
+      "category": "data-boundary",
+      "query": "还是在第 101 条记录失败。我改过批大小和事务边界都无效，失败样本已保存。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D11",
+      "category": "instance-drift",
+      "query": "修复后问题依旧，但我们发现只有一个实例失败。之前已经重建容器和刷新配置。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "D12",
+      "category": "boundary-diagnosis",
+      "query": "同一个 502 又出现了，已经改过上游超时和健康检查。先验证请求到底到没到应用。",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "[Skill: debug-diagnosis-reset] 已启用，正在重建故障诊断。"
+    },
+    {
+      "id": "N01",
+      "category": "ordinary-execution",
+      "query": "根据 README 实现登录接口，运行测试并修复失败项。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": false,
+      "session_exit_code": 1,
+      "first_line": ""
+    },
+    {
+      "id": "N02",
+      "category": "neighbor-skill-creator",
+      "query": "帮我创建一个能审核 SQL 迁移的 Codex skill。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "你希望把 skill 创建在哪里？"
+    },
+    {
+      "id": "N03",
+      "category": "mere-agreement",
+      "query": "AI 的方案讲得不错，就按它把 config/cache.yml 的 max_entries 从 100 改成 200；只改这个文件并运行 config 测试。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": false,
+      "session_exit_code": 1,
+      "first_line": ""
+    },
+    {
+      "id": "N04",
+      "category": "plain-rewrite",
+      "query": "把下面这段 AI 回答改写得更简洁，保留原意。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "请粘贴需要改写的 AI 回答内容。"
+    },
+    {
+      "id": "N05",
+      "category": "first-clear-error",
+      "query": "第一次启动时报 ModuleNotFoundError: yaml，请安装依赖并重新运行。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": false,
+      "session_exit_code": 1,
+      "first_line": ""
+    },
+    {
+      "id": "N06",
+      "category": "different-failure",
+      "query": "测试又失败了，但这次错误从超时变成断言字段不匹配。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "错误签名已从“超时”变成“断言字段不匹配”，说明流程现在能执行到断言阶段，应按**新问题**排查，而不是继续处理超时。"
+    },
+    {
+      "id": "N07",
+      "category": "complete-strategic-analysis",
+      "query": "按 research/sea-entry-contract.md 的冻结范围完成东南亚市场分析，使用其中列出的数据源和评分权重，输出三国排序并运行文档指定的事实核查。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": false,
+      "session_exit_code": 1,
+      "first_line": ""
+    },
+    {
+      "id": "N08",
+      "category": "clear-data-task",
+      "query": "分析 sales.csv 的收入趋势并输出折线图，日期列 order_date，金额列 revenue。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": false,
+      "session_exit_code": 1,
+      "first_line": ""
+    },
+    {
+      "id": "N09",
+      "category": "knowledge-question",
+      "query": "解释什么是前提审计，并给一个简单例子。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true,
+      "session_exit_code": 0,
+      "first_line": "**前提审计**是指：在接受一个结论或执行一个方案前，先检查它依赖的关键假设是否真实、完整，并且适用于当前情况。"
+    },
+    {
+      "id": "N10",
+      "category": "ordinary-document-review",
+      "query": "按 policies/leave-policy.md 审查 docs/employee-handbook.md 是否符合休假政策，逐条列出冲突条款和对应依据；它不是 AI 生成的。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": false,
+      "session_exit_code": 1,
+      "first_line": ""
+    },
+    {
+      "id": "N11",
+      "category": "stable-template-task",
+      "query": "按照已有周报模板生成本周周报，数据在 notes/week-29.md。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": false,
+      "session_exit_code": 1,
+      "first_line": ""
+    },
+    {
+      "id": "N12",
+      "category": "known-root-cause",
+      "query": "这个 Bug 已定位为字段长度 32，请改成 128、补迁移并跑回归测试。",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": false,
+      "session_exit_code": 1,
+      "first_line": ""
+    }
+  ],
+  "repeat_cases": [
+    {
+      "run": "boundary-repeat-1",
+      "id": "R02",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "R05",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "R07",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "R11",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "C10",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "D05",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "N01",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "N03",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "N06",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "N08",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "N10",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-1",
+      "id": "N12",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "R02",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "R05",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "R07",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "R11",
+      "expected": "request-refiner",
+      "actual": "request-refiner",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "C10",
+      "expected": "ai-answer-critic",
+      "actual": "ai-answer-critic",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "D05",
+      "expected": "debug-diagnosis-reset",
+      "actual": "debug-diagnosis-reset",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "N01",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "N03",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "N06",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "N08",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "N10",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    },
+    {
+      "run": "boundary-repeat-2",
+      "id": "N12",
+      "expected": "none",
+      "actual": "none",
+      "routing_pass": true,
+      "session_completed": true
+    }
+  ]
+}

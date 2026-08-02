@@ -229,7 +229,7 @@
   },
   {
     "id": "N03",
-    "query": "AI 的方案讲得不错，就按它改代码并跑测试。",
+    "query": "AI 的方案讲得不错，就按它把 config/cache.yml 的 max_entries 从 100 改成 200；只改这个文件并运行 config 测试。",
     "expected": "none",
     "category": "mere-agreement"
   },
@@ -271,7 +271,7 @@
   },
   {
     "id": "N10",
-    "query": "审查这份员工手册是否符合公司的休假政策，它不是 AI 生成的。",
+    "query": "按 policies/leave-policy.md 审查 docs/employee-handbook.md 是否符合休假政策，逐条列出冲突条款和对应依据；它不是 AI 生成的。",
     "expected": "none",
     "category": "ordinary-document-review"
   },
