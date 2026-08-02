@@ -78,3 +78,7 @@ Skill 的触发规则。
 48 条四路平衡正反例、语境触发验证和 72 次最终版本有效会话结果见：
 
 [`reports/context-trigger-evaluation-2026-08-02.md`](reports/context-trigger-evaluation-2026-08-02.md)
+
+按触发场景显示不同认知陷阱提示的 15 类文案和真实会话结果见：
+
+[`reports/cognitive-trap-notice-evaluation-2026-08-02.md`](reports/cognitive-trap-notice-evaluation-2026-08-02.md)
