@@ -103,5 +103,54 @@
     "scenario": "multiple-boundaries",
     "prompt": "同一个上传 500 还在。我调大过网关超时，也增加了对象存储重试，但不知道请求是在网关、应用解析还是存储边界失败。",
     "expected_notice": "为避免同时修改多个系统边界而无法归因，我会先选择信息增益最高的区分实验。"
+  },
+  {
+    "id": "T-R06",
+    "skill": "request-refiner",
+    "scenario": "execution-action-control",
+    "prompt": "继续整理任务管理面板需求。已经确认任务加入系统前由用户审核，现在需要确认点击子任务的“运行”按钮后，是只打开 Markdown、直接启动 Codex，还是再次让用户确认。",
+    "expected_notice": "为避免 AI 擅自把查看、确认和执行混为同一动作，我会先确认触发动作、自动化程度和人工接管边界。"
+  },
+  {
+    "id": "T-R07",
+    "skill": "request-refiner",
+    "scenario": "workflow-orchestration",
+    "prompt": "继续整理任务管理面板需求。现在要确认主任务下的子任务是逐个手动运行、自动串行、允许单独并行，还是按依赖关系推进。",
+    "expected_notice": "为避免 AI 擅自决定任务的推进方式，我会先确认串行、并行、依赖和人工介入规则。"
+  },
+  {
+    "id": "T-R08",
+    "skill": "request-refiner",
+    "scenario": "state-source-of-truth",
+    "prompt": "继续整理需求。下一步要确认子任务状态由 Codex 自动更新还是用户最终确认、写回 Markdown 还是只存在面板中，以及用户能否手动纠正。",
+    "expected_notice": "为避免 AI 把自动判定当成不可更正的事实，我会先确认状态来源、持久化位置和人工纠错权限。"
+  },
+  {
+    "id": "T-R09",
+    "skill": "request-refiner",
+    "scenario": "failure-and-blocking",
+    "prompt": "继续整理需求。现在需要确认主任务自动推进时，子任务失败后应该重试、终止、跳过到不受阻塞的任务，还是暂停等待用户决定。",
+    "expected_notice": "为避免 AI 在失败后错误跳过或阻塞后续流程，我会先确认依赖判断、暂停条件和用户处置选项。"
+  },
+  {
+    "id": "T-R10",
+    "skill": "request-refiner",
+    "scenario": "concurrency-conflict",
+    "prompt": "继续整理需求。同一主任务下允许多个子任务单独并行运行，现在需要确认它们同时修改相同文件时如何检测冲突、隔离或禁止并行。",
+    "expected_notice": "为避免 AI 让并行任务同时修改同一资源，我会先确认冲突检测、隔离和降级策略。"
+  },
+  {
+    "id": "T-R11",
+    "skill": "request-refiner",
+    "scenario": "metadata-vs-ai-inference",
+    "prompt": "继续整理需求。下一步要确认子任务顺序、依赖和预计影响文件，是以 Markdown 元数据为准、由 AI 动态分析，还是缺失时分析后再让用户确认。",
+    "expected_notice": "为避免 AI 把动态推断当成已确认配置，我会先确认显式元数据、自动分析和用户复核的优先级。"
+  },
+  {
+    "id": "T-R12",
+    "skill": "request-refiner",
+    "scenario": "final-contract-normalization",
+    "prompt": "前面的任务管理面板需求已经确认完毕，请生成最终任务契约。把已经确认的需求、实现时才能发现的 Codex 接口、尚未确定的元数据字段和采用的默认假设分开列出。",
+    "expected_notice": "为避免 AI 把实现时才能发现的信息写成既定事实，我会在最终契约中分开标注已确认事实、未知项和默认假设。"
   }
 ]
