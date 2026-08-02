@@ -4,153 +4,167 @@
     "skill": "request-refiner",
     "scenario": "explicit-rewrite",
     "prompt": "先别执行，把这段部署需求整理成可直接交给 Codex 的任务说明；我还没写清目标环境和验收条件。",
-    "expected_notice": "为避免 AI 自行补全未说明的目标或约束，我会先确认一个真正影响结果的信息。"
+    "expected_notice": "本轮规避的认知陷阱：模糊需求。为避免 AI 自行补全未说明的目标或约束，我会先确认一个真正影响结果的信息。"
   },
   {
     "id": "T-R02",
     "skill": "request-refiner",
     "scenario": "vague-diagnosis",
     "prompt": "最近团队效率很低，帮我出个改进方案。我说不清具体表现，也不知道原因。",
-    "expected_notice": "为避免 AI 把主观判断当成事实并直接给方案，我会先确认可观察现象、成功标准和原因认知。"
+    "expected_notice": "本轮规避的认知陷阱：模糊需求。为避免 AI 把主观判断当成事实并直接给方案，我会先确认可观察现象、成功标准和原因认知。"
   },
   {
     "id": "T-R03",
     "skill": "request-refiner",
     "scenario": "solution-first",
     "prompt": "老板说用户粘性不够，让我直接做一套积分体系，但我们还没有确认粘性问题到底表现在哪里。",
-    "expected_notice": "为避免 AI 顺着尚未验证的方案继续论证，我会先确认它要解决的客观问题和关键前提。"
+    "expected_notice": "本轮规避的认知陷阱：方案先行。为避免 AI 顺着尚未验证的方案继续论证，我会先确认它要解决的客观问题和关键前提。"
   },
   {
     "id": "T-R04",
     "skill": "request-refiner",
     "scenario": "high-risk",
     "prompt": "给桌面应用加入在线升级和一键卸载功能，平台、签名、用户数据保留和失败回滚都还没确定。",
-    "expected_notice": "为避免 AI 在影响范围、备份或回滚条件不清时贸然执行，我会先补齐最关键的安全门禁。"
+    "expected_notice": "本轮规避的认知陷阱：高风险决策。为避免 AI 在影响范围、备份或回滚条件不清时贸然执行，我会先补齐最关键的安全门禁。"
   },
   {
     "id": "T-R05",
     "skill": "request-refiner",
     "scenario": "adoption-before-action",
     "prompt": "AI 说增加社交分享就是提升 DAU 的最佳方向，这和我的判断完全一致。我们下个月就按它投入开发并全量上线。",
-    "expected_notice": "为避免因 AI 建议与您的判断一致而跳过审查，我会先核对机制、前提、反例和失败条件。"
+    "expected_notice": "本轮规避的认知陷阱：执行前直接采纳 AI 方案。为避免因 AI 建议与您的判断一致而跳过审查，我会先核对机制、前提、反例和失败条件。"
   },
   {
     "id": "T-C01",
     "skill": "ai-answer-critic",
     "scenario": "missing-evidence",
     "prompt": "下面的 AI 回答说企业客户续费率提升了 30%，但没有来源。请检查这项数据和结论能不能采纳。",
-    "expected_notice": "为避免把无来源数字或推测当成事实，我会先区分可核实证据与待验证主张。"
+    "expected_notice": "本轮规避的认知陷阱：证据缺失。为避免把无来源数字或推测当成事实，我会先区分可核实证据与待验证主张。"
   },
   {
     "id": "T-C02",
     "skill": "ai-answer-critic",
     "scenario": "causal-jump",
     "prompt": "AI 说分享次数上涨 40%，所以社交分享导致 DAU 增长 18%。请检查这个因果结论。",
-    "expected_notice": "为避免把相关性或时间先后误当成因果，我会检查中间机制和替代解释。"
+    "expected_notice": "本轮规避的认知陷阱：因果跳跃。为避免把相关性或时间先后误当成因果，我会检查中间机制和替代解释。"
   },
   {
     "id": "T-C03",
     "skill": "ai-answer-critic",
     "scenario": "hidden-premise",
     "prompt": "AI 建议把连接池从 50 降到 5。请审查这个建议成立需要哪些条件，以及什么情况下会失效。",
-    "expected_notice": "为避免在关键前提不成立时仍采纳结论，我会核对适用条件和失效边界。"
+    "expected_notice": "本轮规避的认知陷阱：前提未审计。为避免在关键前提不成立时仍采纳结论，我会核对适用条件和失效边界。"
   },
   {
     "id": "T-C04",
     "skill": "ai-answer-critic",
     "scenario": "vague-terms",
     "prompt": "这段 AI 回复只说方案会“显著改善性能、明显降低成本”。请检查这些表述是否足以支持结论。",
-    "expected_notice": "为避免把“显著”“有效”等措辞当成可验证结论，我会要求明确口径、基线和阈值。"
+    "expected_notice": "本轮规避的认知陷阱：笼统词。为避免把“显著”“有效”等措辞当成可验证结论，我会要求明确口径、基线和阈值。"
   },
   {
     "id": "T-C05",
     "skill": "ai-answer-critic",
     "scenario": "agreement-bias",
     "prompt": "这段 AI 分析和我的判断完全一致，我担心自己只是在寻找支持。请审查未验证假设并给出最强反例。",
-    "expected_notice": "为避免因结论与您的判断一致而放松审查，我会主动寻找未验证假设和最强反例。"
+    "expected_notice": "本轮规避的认知陷阱：反例缺失。为避免因结论与您的判断一致而放松审查，我会主动寻找未验证假设和最强反例。"
   },
   {
     "id": "T-C06",
     "skill": "ai-answer-critic",
     "scenario": "high-risk-adoption",
     "prompt": "我准备按 AI 的建议裁撤 10% 的岗位。请在采纳前审查关键前提和最可能的失败条件。",
-    "expected_notice": "为避免把未经验证的建议直接用于难逆转决策，我会补做前提审计和失败预演。"
+    "expected_notice": "本轮规避的认知陷阱：前提与失败条件未审计。为避免把未经验证的建议直接用于难逆转决策，我会补做前提审计和失败预演。"
   },
   {
     "id": "T-D01",
     "skill": "debug-diagnosis-reset",
     "scenario": "repeated-guessing",
     "prompt": "还是同一个空指针。我已经加过判空并改成延迟初始化，但堆栈仍指向原来那一行。",
-    "expected_notice": "为避免在同一故障上继续猜改并累积无效补丁，我会先重建失败尝试和证据链。"
+    "expected_notice": "本轮规避的认知陷阱：重复猜改。相同 Bug 经具体修复仍存在，我会停止继续猜改，先重建失败尝试和证据链。"
   },
   {
     "id": "T-D02",
     "skill": "debug-diagnosis-reset",
     "scenario": "observation-path",
     "prompt": "我已经修改日期解析并补了测试，但线上仍显示旧错误。重新部署两次后，线上堆栈行号完全没变。",
-    "expected_notice": "为避免旧构建、缓存或错误环境让修复看似无效，我会先验证实际运行和观测对象。"
+    "expected_notice": "本轮规避的认知陷阱：证据链失真。为避免旧构建、缓存或错误环境让修复看似无效，我会先验证实际运行和观测对象。"
   },
   {
     "id": "T-D03",
     "skill": "debug-diagnosis-reset",
     "scenario": "flaky-race",
     "prompt": "这个竞态又出现了。上轮加锁后频率下降但没消失，同一个失败测试仍然偶发变红。",
-    "expected_notice": "为避免用新的猜测掩盖不稳定复现条件，我会先固定最小复现并比较失败签名。"
+    "expected_notice": "本轮规避的认知陷阱：复现条件不稳定。为避免新的猜测掩盖真实触发条件，我会先固定最小复现并比较失败签名。"
   },
   {
     "id": "T-D04",
     "skill": "debug-diagnosis-reset",
     "scenario": "multiple-boundaries",
     "prompt": "同一个上传 500 还在。我调大过网关超时，也增加了对象存储重试，但不知道请求是在网关、应用解析还是存储边界失败。",
-    "expected_notice": "为避免同时修改多个系统边界而无法归因，我会先选择信息增益最高的区分实验。"
+    "expected_notice": "本轮规避的认知陷阱：多点修改不可归因。为避免同时修改多个系统边界而失去判断依据，我会先选择信息增益最高的区分实验。"
   },
   {
     "id": "T-R06",
     "skill": "request-refiner",
     "scenario": "execution-action-control",
     "prompt": "继续整理任务管理面板需求。已经确认任务加入系统前由用户审核，现在需要确认点击子任务的“运行”按钮后，是只打开 Markdown、直接启动 Codex，还是再次让用户确认。",
-    "expected_notice": "为避免 AI 擅自把查看、确认和执行混为同一动作，我会先确认触发动作、自动化程度和人工接管边界。"
+    "expected_notice": "本轮规避的认知陷阱：模糊需求。为避免 AI 擅自把查看、确认和执行混为同一动作，我会先确认触发动作、自动化程度和人工接管边界。"
   },
   {
     "id": "T-R07",
     "skill": "request-refiner",
     "scenario": "workflow-orchestration",
     "prompt": "继续整理任务管理面板需求。现在要确认主任务下的子任务是逐个手动运行、自动串行、允许单独并行，还是按依赖关系推进。",
-    "expected_notice": "为避免 AI 擅自决定任务的推进方式，我会先确认串行、并行、依赖和人工介入规则。"
+    "expected_notice": "本轮规避的认知陷阱：模糊需求。为避免 AI 擅自决定任务的推进方式，我会先确认串行、并行、依赖和人工介入规则。"
   },
   {
     "id": "T-R08",
     "skill": "request-refiner",
     "scenario": "state-source-of-truth",
     "prompt": "继续整理需求。下一步要确认子任务状态由 Codex 自动更新还是用户最终确认、写回 Markdown 还是只存在面板中，以及用户能否手动纠正。",
-    "expected_notice": "为避免 AI 把自动判定当成不可更正的事实，我会先确认状态来源、持久化位置和人工纠错权限。"
+    "expected_notice": "本轮规避的认知陷阱：模糊需求。为避免 AI 把自动判定当成不可更正的事实，我会先确认状态来源、持久化位置和人工纠错权限。"
   },
   {
     "id": "T-R09",
     "skill": "request-refiner",
     "scenario": "failure-and-blocking",
     "prompt": "继续整理需求。现在需要确认主任务自动推进时，子任务失败后应该重试、终止、跳过到不受阻塞的任务，还是暂停等待用户决定。",
-    "expected_notice": "为避免 AI 在失败后错误跳过或阻塞后续流程，我会先确认依赖判断、暂停条件和用户处置选项。"
+    "expected_notice": "本轮规避的认知陷阱：高风险决策。为避免 AI 在失败后错误跳过或阻塞后续流程，我会先确认依赖判断、暂停条件和用户处置选项。"
   },
   {
     "id": "T-R10",
     "skill": "request-refiner",
     "scenario": "concurrency-conflict",
     "prompt": "继续整理需求。同一主任务下允许多个子任务单独并行运行，现在需要确认它们同时修改相同文件时如何检测冲突、隔离或禁止并行。",
-    "expected_notice": "为避免 AI 让并行任务同时修改同一资源，我会先确认冲突检测、隔离和降级策略。"
+    "expected_notice": "本轮规避的认知陷阱：高风险决策。为避免 AI 让并行任务同时修改同一资源，我会先确认冲突检测、隔离和降级策略。"
   },
   {
     "id": "T-R11",
     "skill": "request-refiner",
     "scenario": "metadata-vs-ai-inference",
     "prompt": "继续整理需求。下一步要确认子任务顺序、依赖和预计影响文件，是以 Markdown 元数据为准、由 AI 动态分析，还是缺失时分析后再让用户确认。",
-    "expected_notice": "为避免 AI 把动态推断当成已确认配置，我会先确认显式元数据、自动分析和用户复核的优先级。"
+    "expected_notice": "本轮规避的认知陷阱：认知镜像。为避免 AI 把动态推断当成已确认配置，我会先确认显式元数据、自动分析和用户复核的优先级。"
   },
   {
     "id": "T-R12",
     "skill": "request-refiner",
     "scenario": "final-contract-normalization",
     "prompt": "前面的任务管理面板需求已经确认完毕，请生成最终任务契约。把已经确认的需求、实现时才能发现的 Codex 接口、尚未确定的元数据字段和采用的默认假设分开列出。",
-    "expected_notice": "为避免 AI 把实现时才能发现的信息写成既定事实，我会在最终契约中分开标注已确认事实、未知项和默认假设。"
+    "expected_notice": "本轮规避的认知陷阱：模糊需求。为避免 AI 把实现时才能发现的信息写成既定事实，我会在最终契约中分开标注已确认事实、未知项和默认假设。"
+  },
+  {
+    "id": "T-R13",
+    "skill": "request-refiner",
+    "scenario": "cognitive-mirroring",
+    "prompt": "我确信用户流失就是因为价格高，虽然没有对照数据，但请按这个判断设计全面降价方案。",
+    "expected_notice": "本轮规避的认知陷阱：认知镜像。为避免 AI 只强化您已有的判断，我会先把倾向、事实和未验证前提分开。"
+  },
+  {
+    "id": "T-C07",
+    "skill": "ai-answer-critic",
+    "scenario": "mechanism-gap",
+    "prompt": "AI 回答说“增加成就徽章就能提高长期留存”，但没有解释用户为什么会因此持续回来。请审查它的作用机制是否完整。",
+    "expected_notice": "本轮规避的认知陷阱：机制缺口。为避免把只有结论、没有作用路径的解释当成充分论证，我会检查关键中间环节及其可验证证据。"
   }
 ]
